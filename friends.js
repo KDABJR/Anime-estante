@@ -1,5 +1,5 @@
 'use strict';
-let friendsData={friends:[],incoming:[],outgoing:[]},friendsTabActive='collection';
+let friendsData={friends:[],incoming:[],outgoing:[]},friendsTabActive='collection',friendsStateVersion=0;
 function visibleCollectionPeople(){
  const people=new Map();
  for(const person of [...(sharingState.members||[]),...(sharingState.friends||[])])people.set(person.user_id,{...people.get(person.user_id),...person});
@@ -7,8 +7,10 @@ function visibleCollectionPeople(){
 }
 function collectionPersonName(userId){const person=visibleCollectionPeople().find(p=>p.user_id===userId);return accountName(person?.username,person?.label||'Pessoa');}
 async function loadFriendsState(){
- try{friendsData=await shelfRPC('anime_friends_state');sharingState.friends=friendsData.friends;renderFriends();}
+ const version=friendsStateVersion,userId=session?.user?.id;
+ try{const data=await shelfRPC('anime_friends_state');if(version!==friendsStateVersion||session?.user?.id!==userId)return;friendsData=data;sharingState.friends=friendsData.friends;renderFriends();}
  catch(error){
+  if(version!==friendsStateVersion||session?.user?.id!==userId)return;
   friendsData={friends:[],incoming:[],outgoing:[]};sharingState.friends=[];renderFriends();
   if(/Could not find.*anime_friends_state|function.*anime_friends_state.*does not exist/i.test(error.message))el('friendsInfo').textContent='Execute Amigos-e-Filtros-2.4.sql no Supabase para ativar a aba Amigos.';
   else throw error;
@@ -24,6 +26,7 @@ function selectAppTab(tab){
  el('friendsTabButton').setAttribute('aria-selected',String(tab==='friends'));
  el('recommendedTabButton').setAttribute('aria-selected',String(tab==='recommended'));
  if(tab==='recommended' && typeof refreshRecommendations==='function')refreshRecommendations(true).catch(()=>{});
+ if(tab==='friends' && typeof loadAccountDirectory==='function')loadAccountDirectory();
 }
 function friendsButton(label,action){const button=document.createElement('button');button.type='button';button.textContent=label;button.addEventListener('click',action);return button;}
 function renderFriends(){
@@ -50,19 +53,22 @@ function renderFriends(){
    target.append(li);
   }
  }
+ if(typeof renderAccountDirectory==='function')renderAccountDirectory();
 }
 async function friendAction(action,args={}){
- if(pending||importing||loading||editor.open){el('friendsInfo').textContent='Aguarde a operação atual terminar.';return false;}
- importing=true;el('sendFriendRequest').disabled=true;el('friendsInfo').textContent='Salvando…';
+ if(pending||importing||editor.open){el('friendsInfo').textContent='Aguarde a operação atual terminar.';return false;}
+ if(action==='request'&&!sharingState.profile){el('friendsInfo').textContent='Cadastre seu nome único em Meu perfil e convites antes de adicionar amigos.';return false;}
+ friendsStateVersion++;importing=true;el('sendFriendRequest').disabled=true;el('friendsInfo').textContent='Salvando…';
+ if(typeof renderAccountDirectory==='function')renderAccountDirectory();
  try{
   const methods={request:'anime_friend_request',answer:'anime_friend_answer',cancel:'anime_friend_cancel',remove:'anime_friend_remove'};
-  friendsData=await shelfRPC(methods[action],args);sharingState.friends=friendsData.friends;renderFriends();
+  const data=await shelfRPC(methods[action],args);friendsStateVersion++;friendsData=data;sharingState.friends=friendsData.friends;renderFriends();
   el('friendsInfo').textContent=action==='request'?'Pedido enviado. A pessoa precisa aceitar.':action==='answer'?(args.p_accept?'Amizade aceita. Vocês podem consultar as coleções.':'Pedido recusado.'):action==='remove'?'Amigo removido.':'Pedido cancelado.';
   if(action==='request'){el('addFriendDialog').close();el('friendUsername').value='';}
   if(action==='remove'){el('removeFriendDialog').close();if(sharingTarget===args.p_user){sharingTarget='';sharingReadonly=false;lastData='';}}
   return true;
  }catch(error){el('friendsInfo').textContent=error.message;el(action==='remove'?'removeFriendError':'addFriendError').textContent=error.message;return false;}
- finally{importing=false;el('sendFriendRequest').disabled=false;load();}
+ finally{friendsStateVersion++;importing=false;el('sendFriendRequest').disabled=false;if(typeof renderAccountDirectory==='function')renderAccountDirectory();load();}
 }
 function openFriendCollection(userId){
  if(pending||importing||loading||editor.open){el('friendsInfo').textContent='Aguarde a atualização terminar e tente novamente.';return;}
@@ -83,6 +89,6 @@ el('cancelAddFriend').addEventListener('click',()=>{if(!importing)el('addFriendD
 el('cancelRemoveFriend').addEventListener('click',()=>{if(!importing)el('removeFriendDialog').close();});
 el('confirmRemoveFriend').addEventListener('click',()=>{if(removingFriend)friendAction('remove',{p_user:removingFriend});});
 for(const id of ['addFriendDialog','removeFriendDialog'])el(id).addEventListener('cancel',event=>{if(importing)event.preventDefault();});
-function resetFriendsUI(){friendsData={friends:[],incoming:[],outgoing:[]};renderFriends();selectAppTab('collection');el('friendUsername').value='';el('friendsInfo').textContent='';el('filter').value='';el('onlyFavorites').checked=false;el('search').value='';page=0;}
+function resetFriendsUI(){friendsStateVersion++;friendsData={friends:[],incoming:[],outgoing:[]};if(typeof resetAccountDirectory==='function')resetAccountDirectory();renderFriends();selectAppTab('collection');el('friendUsername').value='';el('friendsInfo').textContent='';el('filter').value='';el('onlyFavorites').checked=false;el('search').value='';page=0;}
 
 el('moviesTabButton').addEventListener('click',()=>selectAppTab('movies'));

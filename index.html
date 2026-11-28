@@ -58,7 +58,7 @@ textarea { min-height:85px }
 #friendsInfo,#addFriendError,#removeFriendError { color:var(--muted);overflow-wrap:anywhere; }
 #receivedFriends li,#sentFriends li { margin:10px 0; }#receivedFriends button,#sentFriends button { margin:4px; }
 </style>
-<link rel="stylesheet" href="layout.css?v=15">
+<link rel="stylesheet" href="layout.css?v=16">
 <main>
 <section id="loginPanel" aria-label="Entrar na estante">
 <h1>Anime Estante</h1><p>Acesse sua coleção no PC e no celular.</p>
@@ -70,7 +70,7 @@ textarea { min-height:85px }
 <p id="loginInfo" role="status"></p>
 </form></section>
 <div id="library" hidden>
-<header><div><div class="kicker">MINHA COLEÇÃO ONLINE · 2.11</div><h1>Anime Estante</h1></div><div class="actions"><span id="accountHandle" class="account-handle">Minha conta</span><button id="logout" class="quiet">Sair</button><button id="add" class="primary" disabled>+ Adicionar</button></div></header>
+<header><div><div class="kicker">MINHA COLEÇÃO ONLINE · 2.12</div><h1>Anime Estante</h1></div><div class="actions"><span id="accountHandle" class="account-handle">Minha conta</span><button id="logout" class="quiet">Sair</button><button id="add" class="primary" disabled>+ Adicionar</button></div></header>
 <div class="app-tabs" role="tablist" aria-label="Navegação principal"><button id="collectionTabButton" role="tab" aria-controls="collectionTab" aria-selected="true">Coleção</button><button id="moviesTabButton" role="tab" aria-controls="collectionTab" aria-selected="false">Filmes</button><button id="recommendedTabButton" role="tab" aria-controls="recommendedTab" aria-selected="false">Recomendados</button><button id="friendsTabButton" role="tab" aria-controls="friendsTab" aria-selected="false">Amigos<span id="friendTabBadge"></span></button></div>
 <section id="collectionTab" role="tabpanel" aria-labelledby="collectionTabButton">
 <div class="collection-intro"><div><p class="eyebrow">SUA ESTANTE</p><h2 id="collectionHeading">Minha coleção</h2></div></div>
@@ -114,6 +114,14 @@ textarea { min-height:85px }
 <p class="friends-description">Notas, favoritos e progresso dos seus amigos, com os dados de cada pessoa separados.</p>
 <p id="friendsInfo" role="status"></p><p id="emptyFriends" class="small">Ainda não há amigos. Adicione alguém pelo @nome.</p><div id="friendsList"></div>
 <section id="receivedFriendsSection" hidden><h3>Pedidos recebidos</h3><ul id="receivedFriends"></ul></section><section id="sentFriendsSection" hidden><h3>Pedidos enviados</h3><ul id="sentFriends"></ul></section>
+<section id="accountDirectory" aria-labelledby="accountDirectoryHeading">
+<div class="friends-toolbar"><div><h3 id="accountDirectoryHeading">Encontrar pessoas</h3><p class="small">Contas que já cadastraram um @nome. Envie um pedido para fazer amizade.</p></div><button id="directoryRefresh" type="button">Atualizar lista</button></div>
+<label>Buscar uma conta<input id="accountDirectorySearch" type="search" maxlength="25" placeholder="Buscar por @nome" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<p id="accountDirectoryCount" class="small"></p><p id="accountDirectoryInfo" role="status"></p>
+<p id="accountDirectoryEmpty" class="small" hidden>Nenhuma conta encontrada.</p><div id="accountDirectoryList"></div>
+<nav id="directoryPages" aria-label="Páginas de contas" hidden><button id="directoryPrevious" type="button">Anterior</button><span id="directoryPageNumber" role="status"></span><button id="directoryNext" type="button">Próxima</button></nav>
+<p class="small">A amizade começa quando a outra pessoa aceitar. Apenas o @nome aparece nesta lista; ela não libera acesso à coleção.</p>
+</section>
 <details id="accountPanel" class="migration profile-panel" open><summary>Meu perfil e convites</summary>
 <p id="currentUsername"></p><label>Nome único<input id="username" maxlength="25" placeholder="@seunome" autocapitalize="none" autocomplete="off" spellcheck="false"></label><button id="saveUsername">Cadastrar nome único</button>
 <p class="small">De 3 a 24 caracteres: letras sem acento, números, ponto ou sublinhado. Maiúsculas e minúsculas representam o mesmo nome. Depois de cadastrado, o nome permanece vinculado à conta.</p>
@@ -150,7 +158,7 @@ textarea { min-height:85px }
   <div class="actions"><button id="cancel" type="button">Cancelar</button><button class="primary" id="save">Salvar na nuvem</button></div>
 </form>
 </dialog>
-<script src="cloud.js?v=15"></script>
+<script src="cloud.js?v=16"></script>
 <script>
 const el = id => document.getElementById(id);
 const editor = el('editor'), form = el('editForm');
@@ -342,7 +350,7 @@ el('next').addEventListener('click', () => goToPage(page + 2));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(() => { if (!document.hidden) load(); }, 8000);
 </script>
-<script src="pagination.js?v=15"></script><script src="sharing.js?v=15"></script><script src="accounts.js?v=15"></script><script src="friends.js?v=15"></script><script src="recommendations.js?v=15"></script><script src="cloud-ui.js?v=15"></script><script src="season.js?v=15"></script><script src="formats.js?v=15"></script><script src="bulk.js?v=15"></script><script src="duplicates.js?v=15"></script><script>
+<script src="pagination.js?v=16"></script><script src="sharing.js?v=16"></script><script src="accounts.js?v=16"></script><script src="friends.js?v=16"></script><script src="directory.js?v=16"></script><script src="recommendations.js?v=16"></script><script src="cloud-ui.js?v=16"></script><script src="season.js?v=16"></script><script src="formats.js?v=16"></script><script src="bulk.js?v=16"></script><script src="duplicates.js?v=16"></script><script>
 function syncCompletedEpisodes(){if(el('status').value==='Assistido' && Number(el('total').value)>0) el('episode').value=el('total').value;}
 el('status').addEventListener('change',syncCompletedEpisodes);
 el('total').addEventListener('input',syncCompletedEpisodes);

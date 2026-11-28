@@ -1,17 +1,23 @@
-ANIME ESTANTE 2.11 — Paginação numerada
+ANIME ESTANTE 2.12 — Encontrar pessoas na aba Amigos
 
-ATUALIZAR
-1. Extraia AnimeEstante-Online-2.11.zip.
-2. Envie todos os arquivos extraídos para a raiz do repositório KDABJR/Anime-estante, substituindo os anteriores, e confirme Commit changes. Não envie somente o ZIP nem a pasta externa.
-3. Aguarde a publicação do GitHub Pages e reabra o app. No PC, use Ctrl+Shift+R se necessário. Confira 2.11 no cabeçalho.
-Esta atualização não exige SQL novo e mantém a estrutura da versão 2.10. O aplicativo Online do PC e o APK usam a mesma página; não precisam ser reinstalados. Se ainda não aplicou a atualização 2.10 de OVAs e filmes no Supabase, ela continua necessária.
+COMO ATUALIZAR
+1. No SQL Editor do Supabase, execute Contas-e-Amigos-2.12.sql. É uma atualização incremental: mantém as tabelas, contas, amizades e permissões existentes. Requer as atualizações anteriores já aplicadas.
+2. Extraia AnimeEstante-Online-2.12.zip. No repositório KDABJR/Anime-estante, envie todos os arquivos extraídos para a raiz, substituindo os anteriores, e confirme Commit changes. Não envie apenas o ZIP nem a pasta externa.
+3. Aguarde a publicação do GitHub Pages e reabra o app. No PC, use Ctrl+Shift+R se necessário. Confira 2.12 no cabeçalho. Não precisa reinstalar o aplicativo do PC nem o APK.
 
-COMO USAR
-A navegação mostra as três primeiras e as três últimas páginas, além das páginas próximas da atual. Exemplo: 1 2 3 … 68 69 70. Clique em qualquer número para ir direto. A página atual aparece destacada.
-Clique em qualquer … para abrir Ir para uma página. Digite o número e pressione Enter ou clique em Ir para a página. Cancelar ou Esc fecham a janela.
-A navegação também funciona na aba Filmes, nas coleções consultadas de amigos e com busca, status e favoritos. Os números correspondem ao resultado filtrado. Anterior e Próxima continuam disponíveis.
-Os botões se ajustam ao espaço disponível no celular. Páginas inexistentes, números negativos e valores fracionados não são aceitos. Se os filtros ou a coleção mudarem, o intervalo válido acompanha a quantidade atual de páginas.
+ENCONTRAR PESSOAS
+Todas as contas conectadas têm acesso à lista em Amigos > Encontrar pessoas.
+A lista mostra o @nome das outras contas que já cadastraram um nome único. Sua própria conta não aparece. Contas sem @nome passam a aparecer depois de cadastrá-lo em Meu perfil e convites.
+Use a busca para encontrar alguém e clique em Adicionar amigo. A amizade começa quando a outra pessoa aceitar. A lista permite aceitar/recusar pedidos recebidos, cancelar pedidos enviados e abrir a coleção de quem já é amigo.
+As contas são exibidas em páginas de 24, com Anterior e Próxima. A busca consulta todas as contas cadastradas, incluindo as que estão em outras páginas. Atualizar lista busca os dados mais recentes; com a aba Amigos aberta, a lista também é atualizada automaticamente a cada 30 segundos.
+O botão antigo para adicionar alguém pelo @nome continua disponível.
+
+PERMISSÕES
+O diretório exibe somente o @nome, com um identificador interno usado pelo app. Não retorna e-mail, status, notas, favoritos, anotações ou dados da coleção.
+Aparecer na lista não libera o acesso à coleção: continuam valendo a aceitação de amizade e os compartilhamentos existentes. Cada pessoa mantém suas próprias notas e progresso.
+Adicionar animes, importar e usar ferramentas administrativas continua exclusivo da conta @KDAB. A lista de contas não concede essas permissões às outras pessoas.
 
 VERIFICAÇÃO
-Testados em interface simulada: navegação com 70 páginas, destaque da atual, clique nos números e nos três pontos, digitação, limites, cancelamento, Anterior/Próxima, filtros alterados com a janela aberta, redução da coleção e paginação de filmes. Conferidos os números e intervalos em todas as posições de coleções de 1 a 150 páginas.
-Mantidos os testes de carregamento, gravação de avaliações, duplicados e organização de OVAs e filmes. Nenhum dado real da coleção foi alterado. Os arquivos precisam ser enviados ao GitHub para a mudança aparecer no app.
+Testado em PostgreSQL local: lista para contas comuns, bloqueio de visitantes sem login, busca sem distinção entre maiúsculas e minúsculas, caracteres de busca tratados literalmente, paginação, exclusão da própria conta e das contas sem nome, pedidos de amizade, consentimento para consulta de coleção e repetição segura do SQL.
+Testado em interface simulada com os elementos reais da página: envio/cancelamento/aceitação pela lista, erro sem perder o estado confirmado, clique durante atualização automática, busca, páginas, respostas antigas após nova pesquisa ou troca de conta e aviso de SQL ausente.
+Mantidos os testes de paginação numerada, filmes, OVAs, notas, carregamento, duplicados e ferramentas restritas a @KDAB. Nenhuma amizade real foi criada nesta sessão. A atualização ainda precisa ser aplicada no Supabase e publicada no GitHub.

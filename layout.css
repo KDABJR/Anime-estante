@@ -87,6 +87,15 @@ select { appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='
 #receivedFriendsSection,#sentFriendsSection { margin-top:24px;border-top:1px solid var(--line);padding-top:12px; }
 #receivedFriends,#sentFriends,#sharedMembers { padding-left:20px; }
 .profile-panel { margin-top:28px; }
+#accountDirectory { margin-top:30px;padding-top:22px;border-top:1px solid var(--line); }
+#accountDirectory .friends-toolbar h3 { margin:0 0 7px;font-size:1.2rem; }
+#accountDirectory .friends-toolbar .small { max-width:480px; }
+#accountDirectoryCount,#accountDirectoryInfo { color:var(--muted);font-size:.88rem; }
+#accountDirectoryList { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px; }
+.directory-card { display:flex;flex-direction:column;gap:10px;padding:18px;background:#1c1b2b;border:1px solid var(--line);border-radius:13px;min-width:0; }
+.directory-card strong { overflow-wrap:anywhere; }
+.directory-card .actions { justify-content:flex-start;flex-wrap:wrap;margin-top:auto; }
+#directoryPages { flex-wrap:wrap;gap:10px; }
 #loginPanel { margin:7vh auto;padding:30px 26px;border:1px solid #3b334e;border-radius:20px;background:#1a1826;box-shadow:0 20px 70px #0003; }
 #loginPanel h1 { font-size:2.05rem; }#loginPanel>p { color:var(--muted);margin:12px 0 24px; }
 #loginForm { gap:16px; }
