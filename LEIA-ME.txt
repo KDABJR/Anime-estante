@@ -1,25 +1,17 @@
-ANIME ESTANTE 2.10 — OVAs e Filmes
+ANIME ESTANTE 2.11 — Paginação numerada
 
-COMO ATUALIZAR
-1. No SQL Editor do Supabase, execute OVAs-e-Filmes-2.10.sql, fornecido junto desta atualização. É incremental: pressupõe as atualizações até 2.9 aplicadas. Não é necessário repetir scripts antigos.
-2. Extraia AnimeEstante-Online-2.10.zip e envie os arquivos extraídos para a raiz de KDABJR/Anime-estante, substituindo os anteriores. Não envie a pasta externa nem somente o ZIP. Confirme o Commit changes.
-3. Aguarde o GitHub Pages publicar. Reabra o app e confira 2.10 no cabeçalho. No PC, Ctrl+Shift+R pode ser necessário. O APK e o aplicativo Online do Windows usam o mesmo site; não precisam ser reinstalados.
-4. Entre como @KDAB. Em Coleção > Ferramentas da coleção > OVAs e filmes, clique em Organizar OVAs e filmes existentes. Mantenha o app aberto até terminar. Cadastros antigos sem identificador podem exigir várias consultas e levar alguns minutos.
+ATUALIZAR
+1. Extraia AnimeEstante-Online-2.11.zip.
+2. Envie todos os arquivos extraídos para a raiz do repositório KDABJR/Anime-estante, substituindo os anteriores, e confirme Commit changes. Não envie somente o ZIP nem a pasta externa.
+3. Aguarde a publicação do GitHub Pages e reabra o app. No PC, use Ctrl+Shift+R se necessário. Confira 2.11 no cabeçalho.
+Esta atualização não exige SQL novo e mantém a estrutura da versão 2.10. O aplicativo Online do PC e o APK usam a mesma página; não precisam ser reinstalados. Se ainda não aplicou a atualização 2.10 de OVAs e filmes no Supabase, ela continua necessária.
 
-O QUE MUDA
-- Filmes recebem uma aba própria, com busca, filtros por status, favoritos, notas, datas e paginação. Eles deixam de aparecer na aba Coleção.
-- Notas, episódios, favoritos e status continuam individuais por conta. Consultar os filmes de um amigo continua sendo somente leitura.
-- Importações de temporada e em lote excluem OVAs na consulta e na conferência de cada resultado. Filmes novos entram como Pendente na aba Filmes e aparecem para as demais contas.
-- Séries pela internet (ONA), incluindo donghuas, continuam permitidas. Ecchi continua permitido; o filtro anterior de hentai/adulto explícito permanece.
-- O editor permite identificar manualmente um cadastro como Filme quando necessário. Só @KDAB altera o formato.
-
-VARREDURA DOS CADASTROS EXISTENTES
-O banco antigo não registrava o formato. Publicar o site e executar o SQL não identifica sozinho quais títulos antigos são OVAs ou filmes. O botão de organização consulta o AniList por identificador AniList/MyAnimeList em lotes; para registros sem identificador, exige uma correspondência exata e única de título.
-OVAs confirmados saem da coleção base, do catálogo comum e dos registros pessoais vinculados, mantendo uma cópia protegida dos dados anteriores no banco. Filmes são apenas classificados: não são apagados ou recriados e mantêm as avaliações e o progresso de cada pessoa.
-Títulos ambíguos ou não encontrados são preservados e listados em avisos; não são apagados por suposição. Interrupções podem ser retomadas repetindo a varredura, que ignora formatos já identificados. O banco também bloqueia OVAs identificados e tentativas de reimportar a mesma origem de um OVA removido.
-Novos imports já guardam o formato, dispensando repetir a varredura a cada importação normal.
+COMO USAR
+A navegação mostra as três primeiras e as três últimas páginas, além das páginas próximas da atual. Exemplo: 1 2 3 … 68 69 70. Clique em qualquer número para ir direto. A página atual aparece destacada.
+Clique em qualquer … para abrir Ir para uma página. Digite o número e pressione Enter ou clique em Ir para a página. Cancelar ou Esc fecham a janela.
+A navegação também funciona na aba Filmes, nas coleções consultadas de amigos e com busca, status e favoritos. Os números correspondem ao resultado filtrado. Anterior e Próxima continuam disponíveis.
+Os botões se ajustam ao espaço disponível no celular. Páginas inexistentes, números negativos e valores fracionados não são aceitos. Se os filtros ou a coleção mudarem, o intervalo válido acompanha a quantidade atual de páginas.
 
 VERIFICAÇÃO
-Testado em banco PostgreSQL local de testes: remoção de OVAs em várias contas, cópia protegida contendo notas e progresso, preservação de filmes e ONA, bloqueio de reimportação, permissões, versões desatualizadas e repetição segura do SQL.
-Testado em interface simulada com IDs reais da página: aba Filmes, filtros, contagens e paginação separados, consulta de amigos, classificação por identificadores, preservação de títulos ambíguos e importação com bloqueio de OVAs. Mantidas verificações de notas, cache de capas e duplicados.
-Os arquivos ainda precisam ser publicados e a varredura executada na conta real. Nenhum anime real foi removido nesta sessão.
+Testados em interface simulada: navegação com 70 páginas, destaque da atual, clique nos números e nos três pontos, digitação, limites, cancelamento, Anterior/Próxima, filtros alterados com a janela aberta, redução da coleção e paginação de filmes. Conferidos os números e intervalos em todas as posições de coleções de 1 a 150 páginas.
+Mantidos os testes de carregamento, gravação de avaliações, duplicados e organização de OVAs e filmes. Nenhum dado real da coleção foi alterado. Os arquivos precisam ser enviados ao GitHub para a mudança aparecer no app.
