@@ -1,23 +1,28 @@
-ANIME ESTANTE 2.12 — Encontrar pessoas na aba Amigos
+ANIME ESTANTE 2.13 — ASSISTIR NO PC E NO ANDROID
 
-COMO ATUALIZAR
-1. No SQL Editor do Supabase, execute Contas-e-Amigos-2.12.sql. É uma atualização incremental: mantém as tabelas, contas, amizades e permissões existentes. Requer as atualizações anteriores já aplicadas.
-2. Extraia AnimeEstante-Online-2.12.zip. No repositório KDABJR/Anime-estante, envie todos os arquivos extraídos para a raiz, substituindo os anteriores, e confirme Commit changes. Não envie apenas o ZIP nem a pasta externa.
-3. Aguarde a publicação do GitHub Pages e reabra o app. No PC, use Ctrl+Shift+R se necessário. Confira 2.12 no cabeçalho. Não precisa reinstalar o aplicativo do PC nem o APK.
+ATUALIZAR
+1. Execute Assistir-2.13.sql uma única vez no SQL Editor do seu projeto Supabase. Requer as atualizações anteriores já aplicadas. Cria somente o armazenamento dos links de vídeo; não altera as contas, animes, notas ou progresso. Pode executar novamente com segurança.
+2. A interface 2.13 já está incluída no APK e no pacote de PC. Os dados continuam na mesma coleção online. Para atualizar também o site do navegador, extraia AnimeEstante-Online-2.13.zip e envie os arquivos extraídos à raiz do repositório KDABJR/Anime-estante, substituindo os anteriores. A conexão GitHub desta sessão recusou a publicação (acesso de escrita indisponível).
+3. Android: instale AnimeEstante-Android-2.13.apk por cima do aplicativo principal. Não desinstale o anterior. O pacote e a assinatura são os mesmos, com versão superior; o diretório de login é preservado. Requer Android 9 ou superior. O aplicativo de teste permanece separado.
+4. PC: extraia TODO o ZIP AnimeEstante-PC-2.13.zip para uma pasta e abra AnimeEstante.exe. Mantenha as DLLs ao lado do EXE. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. Essa versão tem o player nativo; o atalho antigo que abria Edge/Chrome deve apontar para este novo EXE. É necessário entrar na conta na primeira abertura do novo visualizador.
 
-ENCONTRAR PESSOAS
-Todas as contas conectadas têm acesso à lista em Amigos > Encontrar pessoas.
-A lista mostra o @nome das outras contas que já cadastraram um nome único. Sua própria conta não aparece. Contas sem @nome passam a aparecer depois de cadastrá-lo em Meu perfil e convites.
-Use a busca para encontrar alguém e clique em Adicionar amigo. A amizade começa quando a outra pessoa aceitar. A lista permite aceitar/recusar pedidos recebidos, cancelar pedidos enviados e abrir a coleção de quem já é amigo.
-As contas são exibidas em páginas de 24, com Anterior e Próxima. A busca consulta todas as contas cadastradas, incluindo as que estão em outras páginas. Atualizar lista busca os dados mais recentes; com a aba Amigos aberta, a lista também é atualizada automaticamente a cada 30 segundos.
-O botão antigo para adicionar alguém pelo @nome continua disponível.
+ASSISTIR A CADA ANIME
+Abra a capa e clique em Assistir, ou use o botão abaixo do cartão. O HiAnime tenta localizar o mesmo lançamento pelo identificador do catálogo e nomes. Partes, temporadas e formatos incompatíveis não são escolhidos como se fossem iguais. Se não houver identificação segura, escolha no site e clique em Vincular. No Animes Digital, a primeira escolha é manual.
+O seletor HiAnime / Animes Digital troca de fonte. Se já houver um vínculo, abre a página vinculada daquele anime. Do contrário, abre a busca. Buscar / Link permite digitar um nome ou colar um endereço de um desses sites.
+Cada anime possui um vínculo independente por site. Os links da @KDAB servem de padrão para todas as contas. Cada pessoa pode confirmar uma escolha própria, que fica apenas na conta dela e sincroniza entre seus aparelhos. Isso não altera a escolha ou progresso de outra pessoa. Ao voltar do player Android à estante, os vínculos confirmados são enviados à nuvem.
+Links para assistir > Buscar links da coleção procura vínculos HiAnime para todos os animes cadastrados, sem importar títulos. Sincronizar links consulta os vínculos da nuvem e tenta novamente os que foram guardados localmente durante uma falha de conexão. Cadastros com identificação duvidosa aparecem para revisão.
+Os links são atualizados ao abrir Assistir e podem ficar em cache por até um minuto no aparelho. Uma escolha local pendente de sincronização não é substituída por um vínculo antigo da nuvem. Se a identificação do anime mudar, o vínculo anterior deixa de ser utilizado.
 
-PERMISSÕES
-O diretório exibe somente o @nome, com um identificador interno usado pelo app. Não retorna e-mail, status, notas, favoritos, anotações ou dados da coleção.
-Aparecer na lista não libera o acesso à coleção: continuam valendo a aceitação de amizade e os compartilhamentos existentes. Cada pessoa mantém suas próprias notas e progresso.
-Adicionar animes, importar e usar ferramentas administrativas continua exclusivo da conta @KDAB. A lista de contas não concede essas permissões às outras pessoas.
+PLAYER E RESERVA
+PC e APK abrem uma tela Assistir dentro do aplicativo, com episódios apresentados pelo próprio site, seleção da fonte e tela cheia. Voltar à estante descarrega o vídeo. No Android, ao colocar o aplicativo em segundo plano, o vídeo para e a página recarrega quando retornar.
+A reserva automática atua em falha de rede ou HTTP da página principal quando há uma página de reserva confirmada. Não detecta toda falha dos players internos. Se o vídeo travar, use o seletor. Trocar de site não preserva necessariamente episódio nem minuto; confira a temporada.
+No navegador ou em uma versão antiga do aplicativo, os episódios abrem em outra aba. Para assistir dentro do app, use o novo EXE/APK. Os sites determinam a disponibilidade dos títulos, idiomas e episódios. Não é garantido que todo anime esteja nos dois.
+A reprodução não marca episódios automaticamente. Notas, progresso e favoritos continuam nas funções normais de cada conta.
+
+IMPORTAR HIANIME
+Ferramentas da coleção > Importar novos animes do HiAnime é exclusivo da @KDAB. Escolha até 100, 250 ou 500 novos títulos. A importação só inicia pelo botão, compara com os já cadastrados e mantém os existentes intactos. Os novos entram como Pendente, com capa e total quando disponíveis. Filmes conservam a classificação, ecchi é permitido, OVAs e hentai/adulto explícito são ignorados. Identificações e capas indisponíveis geram avisos.
+Mantenha o app aberto durante o lote. Pausar conclui o título atual e mantém o que já foi adicionado. Repetir ignora os que já existem. A importação grava na coleção online principal.
 
 VERIFICAÇÃO
-Testado em PostgreSQL local: lista para contas comuns, bloqueio de visitantes sem login, busca sem distinção entre maiúsculas e minúsculas, caracteres de busca tratados literalmente, paginação, exclusão da própria conta e das contas sem nome, pedidos de amizade, consentimento para consulta de coleção e repetição segura do SQL.
-Testado em interface simulada com os elementos reais da página: envio/cancelamento/aceitação pela lista, erro sem perder o estado confirmado, clique durante atualização automática, busca, páginas, respostas antigas após nova pesquisa ou troca de conta e aviso de SQL ausente.
-Mantidos os testes de paginação numerada, filmes, OVAs, notas, carregamento, duplicados e ferramentas restritas a @KDAB. Nenhuma amizade real foi criada nesta sessão. A atualização ainda precisa ser aplicada no Supabase e publicada no GitHub.
+Compilação do PC e Android, assinatura APK, recursos e navegação nativa verificados. Testes automatizados cobrem links por anime/fonte, contas separadas, compartilhamento dos padrões, sincronização e nova tentativa, bloqueio de endereços inválidos e de confirmações antigas, ausência de alterações em notas/progresso, migração repetível, funções administrativas e edição normal de avaliações.
+As reproduções nos dois sites foram confirmadas pelo usuário na versão de teste. Os novos pacotes de produção ainda precisam ser instalados para a confirmação final no aparelho. A atualização SQL não foi executada automaticamente porque não havia sessão conectada ao painel Supabase. Sem ela, os links funcionam localmente e o app informa como ativar a sincronização.
