@@ -1,5 +1,5 @@
 'use strict';
-const seasonQuery = `query($page:Int,$season:MediaSeason,$year:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} media(type:ANIME,season:$season,seasonYear:$year,countryOfOrigin:"JP",isAdult:false,sort:ID){id idMal countryOfOrigin title{romaji english native} synonyms episodes coverImage{large}}}}`;
+const seasonQuery = `query($page:Int,$season:MediaSeason,$year:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} media(type:ANIME,season:$season,seasonYear:$year,countryOfOrigin:"JP",isAdult:false,format_not_in:[OVA],sort:ID){id idMal format countryOfOrigin title{romaji english native} synonyms episodes coverImage{large}}}}`;
 const nameQuery = `query($search:String){Page(page:1,perPage:10){media(type:ANIME,search:$search){id idMal title{romaji english native} synonyms}}}`;
 let catalogRequestAt = 0;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -98,12 +98,13 @@ async function importMediaList(media,onProgress,label,onlyNew=false){
     onProgress((index+1)+'/'+media.length+' · '+title);
     try {
       if(!title)throw new Error('Título romanizado ou em inglês indisponível.');
-      if(item.isAdult===true || (item.genres||[]).some(g=>g.toLowerCase()==='hentai'))continue;
+      if(item.format==='OVA' || item.isAdult===true || (item.genres||[]).some(g=>g.toLowerCase()==='hentai'))continue;
       const row=matchingRow(item,cloudRows);
       if(row) {
         existing++;
         if(row.deleted_at || onlyNew) continue;
         const fields={};
+        if(item.format && row.media_format!==item.format)fields.media_format=item.format;
         if(!row.alternate_title?.trim()) {const alt=secondaryTitle(item,row.title); if(alt) fields.alternate_title=alt;}
         if(!row.cover_path) {
           try {fields.cover_path=await catalogCover(row.id,item.coverImage?.large);}
@@ -119,7 +120,7 @@ async function importMediaList(media,onProgress,label,onlyNew=false){
       catch(error){failures.push(title+' — '+error.message);}
       const rowToAdd={id,user_id:user.id,title,alternate_title:secondaryTitle(item,title),status:'Pendente',episode:0,
         total:Number.isInteger(item.episodes)&&item.episodes>0?item.episodes:0,rating:null,favorite:false,notes:'',
-        cover_path:cover,seasonal_source:mediaSources(item)[0],added_at:new Date().toISOString()};
+        media_format:item.format||null,cover_path:cover,seasonal_source:mediaSources(item)[0],added_at:new Date().toISOString()};
       const response=await send('/rest/v1/animes?on_conflict=user_id,id', {method:'POST',
         headers:{'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=representation'},body:JSON.stringify(rowToAdd)});
       const inserted=await response.json();

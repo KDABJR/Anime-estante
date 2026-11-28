@@ -73,12 +73,13 @@ function applySharingAccess() {
  el('add').disabled=readonly || importing || !allowed;el('add').hidden=!allowed;
  if(el('ownerTools'))el('ownerTools').hidden=readonly || !allowed;
  if(el('collectionHeading'))el('collectionHeading').textContent=readonly?'Coleção de '+(typeof collectionPersonName==='function'?collectionPersonName(sharingTarget):'outra pessoa'):'Minha coleção';
+ if(typeof updateCollectionHeading==='function')updateCollectionHeading();
  el('seasonPanel').hidden=readonly || !allowed;
 }
 function setSharedEditorAccess(){
  for(const field of form.querySelectorAll('input,select,textarea'))field.disabled=sharingReadonly;
  el('save').hidden=sharingReadonly;
- if(!sharingReadonly && typeof isAppOwner==='function' && !isAppOwner())for(const id of ['title','alternate','total','cover','removeCover'])el(id).disabled=true;
+ if(!sharingReadonly && typeof isAppOwner==='function' && !isAppOwner())for(const id of ['title','alternate','total','cover','removeCover','mediaFormat'])el(id).disabled=true;
  if(sharingReadonly)el('editorTitle').textContent='Consultar anime · só leitura';
 }
 function personalSharedRow(row, fields={}) {

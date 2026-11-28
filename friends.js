@@ -16,8 +16,11 @@ async function loadFriendsState(){
 }
 function selectAppTab(tab){
  friendsTabActive=tab;
- el('collectionTab').hidden=tab!=='collection';el('friendsTab').hidden=tab!=='friends';el('recommendedTab').hidden=tab!=='recommended';
+ el('collectionTab').hidden=!['collection','movies'].includes(tab);el('friendsTab').hidden=tab!=='friends';el('recommendedTab').hidden=tab!=='recommended';
  el('collectionTabButton').setAttribute('aria-selected',String(tab==='collection'));
+ el('moviesTabButton').setAttribute('aria-selected',String(tab==='movies'));
+ el('collectionTab').setAttribute('aria-labelledby',tab==='movies'?'moviesTabButton':'collectionTabButton');
+ if(tab==='collection'||tab==='movies'){page=0;if(typeof updateCollectionHeading==='function')updateCollectionHeading();render();}
  el('friendsTabButton').setAttribute('aria-selected',String(tab==='friends'));
  el('recommendedTabButton').setAttribute('aria-selected',String(tab==='recommended'));
  if(tab==='recommended' && typeof refreshRecommendations==='function')refreshRecommendations(true).catch(()=>{});
@@ -81,3 +84,5 @@ el('cancelRemoveFriend').addEventListener('click',()=>{if(!importing)el('removeF
 el('confirmRemoveFriend').addEventListener('click',()=>{if(removingFriend)friendAction('remove',{p_user:removingFriend});});
 for(const id of ['addFriendDialog','removeFriendDialog'])el(id).addEventListener('cancel',event=>{if(importing)event.preventDefault();});
 function resetFriendsUI(){friendsData={friends:[],incoming:[],outgoing:[]};renderFriends();selectAppTab('collection');el('friendUsername').value='';el('friendsInfo').textContent='';el('filter').value='';el('onlyFavorites').checked=false;el('search').value='';page=0;}
+
+el('moviesTabButton').addEventListener('click',()=>selectAppTab('movies'));

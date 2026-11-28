@@ -58,7 +58,7 @@ textarea { min-height:85px }
 #friendsInfo,#addFriendError,#removeFriendError { color:var(--muted);overflow-wrap:anywhere; }
 #receivedFriends li,#sentFriends li { margin:10px 0; }#receivedFriends button,#sentFriends button { margin:4px; }
 </style>
-<link rel="stylesheet" href="layout.css?v=13">
+<link rel="stylesheet" href="layout.css?v=14">
 <main>
 <section id="loginPanel" aria-label="Entrar na estante">
 <h1>Anime Estante</h1><p>Acesse sua coleção no PC e no celular.</p>
@@ -70,8 +70,8 @@ textarea { min-height:85px }
 <p id="loginInfo" role="status"></p>
 </form></section>
 <div id="library" hidden>
-<header><div><div class="kicker">MINHA COLEÇÃO ONLINE · 2.9.2</div><h1>Anime Estante</h1></div><div class="actions"><span id="accountHandle" class="account-handle">Minha conta</span><button id="logout" class="quiet">Sair</button><button id="add" class="primary" disabled>+ Adicionar</button></div></header>
-<div class="app-tabs" role="tablist" aria-label="Navegação principal"><button id="collectionTabButton" role="tab" aria-controls="collectionTab" aria-selected="true">Coleção</button><button id="recommendedTabButton" role="tab" aria-controls="recommendedTab" aria-selected="false">Recomendados</button><button id="friendsTabButton" role="tab" aria-controls="friendsTab" aria-selected="false">Amigos<span id="friendTabBadge"></span></button></div>
+<header><div><div class="kicker">MINHA COLEÇÃO ONLINE · 2.10</div><h1>Anime Estante</h1></div><div class="actions"><span id="accountHandle" class="account-handle">Minha conta</span><button id="logout" class="quiet">Sair</button><button id="add" class="primary" disabled>+ Adicionar</button></div></header>
+<div class="app-tabs" role="tablist" aria-label="Navegação principal"><button id="collectionTabButton" role="tab" aria-controls="collectionTab" aria-selected="true">Coleção</button><button id="moviesTabButton" role="tab" aria-controls="collectionTab" aria-selected="false">Filmes</button><button id="recommendedTabButton" role="tab" aria-controls="recommendedTab" aria-selected="false">Recomendados</button><button id="friendsTabButton" role="tab" aria-controls="friendsTab" aria-selected="false">Amigos<span id="friendTabBadge"></span></button></div>
 <section id="collectionTab" role="tabpanel" aria-labelledby="collectionTabButton">
 <div class="collection-intro"><div><p class="eyebrow">SUA ESTANTE</p><h2 id="collectionHeading">Minha coleção</h2></div></div>
 <div class="filters search-bar">
@@ -90,12 +90,12 @@ textarea { min-height:85px }
 </select></div>
 
 
-<details id="ownerTools" class="tools-panel" hidden><summary>Ferramentas da coleção</summary><div class="tools-grid"><details id="duplicatesPanel" class="migration"><summary>Duplicados</summary><p>Revise os títulos e as capas antes de confirmar. Partes e temporadas diferentes devem continuar separadas. O cadastro principal mantém seu nome e sua capa. Cada conta conserva os próprios dados, com cópia protegida antes da união.</p><div class="actions"><button id="scanDuplicates" class="primary">Fazer varredura</button></div><p id="duplicateScanInfo" role="status">Clique em Fazer varredura para analisar a coleção atual.</p><ul id="duplicateSuggestions" class="small" style="max-height:180px;overflow:auto"></ul><details id="ignoredDuplicatePanel"><summary>Sugestões ignoradas</summary><ul id="ignoredDuplicateList"></ul></details><label>Cadastro principal<select id="duplicateKeep"><option value="">Selecione um anime</option></select></label><label>Duplicado<select id="duplicateDrop"><option value="">Selecione um anime</option></select></label><div id="duplicatePreview" class="duplicate-preview"></div><button id="duplicateConfirm" disabled>Unificar e preservar o progresso</button><p id="duplicateInfo" role="status"></p></details><details id="bulkPanel" class="migration"><summary>Importar vários animes do catálogo</summary><p>Adicione novos títulos com capas, como Pendente. Os já cadastrados serão ignorados. Ecchi é permitido; hentai e conteúdo adulto explícito são excluídos pela classificação do catálogo.</p><label>Quantidade de novos animes<select id="bulkAmount"><option value="50">50 animes</option><option value="100" selected>100 animes</option><option value="250">250 animes</option><option value="500">500 animes</option></select></label><div class="actions"><button id="bulkImport">Importar novos animes</button><button id="bulkStop" hidden>Pausar</button></div><p class="small">Mantenha o app aberto. Lotes grandes podem levar vários minutos. A pausa mantém os títulos já salvos.</p><p id="bulkInfo" role="status"></p><ul id="bulkWarnings" class="small" style="max-height:180px;overflow:auto"></ul></details><details id="seasonPanel" class="migration"><summary>Temporada japonesa e títulos</summary>
+<details id="ownerTools" class="tools-panel" hidden><summary>Ferramentas da coleção</summary><div class="tools-grid"><details id="formatsPanel" class="migration"><summary>OVAs e filmes</summary><p>Verifica o formato no catálogo, retira os OVAs e separa os filmes na aba Filmes. Os dados dos OVAs ficam em uma cópia protegida. Títulos sem identificação segura são preservados e aparecem nos avisos.</p><button id="organizeFormats">Organizar OVAs e filmes existentes</button><p class="small">Execute uma vez depois da atualização. Mantenha o app aberto até terminar. Se houver interrupção, repita para continuar os que faltam.</p><p id="formatInfo" role="status"></p><ul id="formatWarnings" class="small" style="max-height:180px;overflow:auto"></ul></details><details id="duplicatesPanel" class="migration"><summary>Duplicados</summary><p>Revise os títulos e as capas antes de confirmar. Partes e temporadas diferentes devem continuar separadas. O cadastro principal mantém seu nome e sua capa. Cada conta conserva os próprios dados, com cópia protegida antes da união.</p><div class="actions"><button id="scanDuplicates" class="primary">Fazer varredura</button></div><p id="duplicateScanInfo" role="status">Clique em Fazer varredura para analisar a coleção atual.</p><ul id="duplicateSuggestions" class="small" style="max-height:180px;overflow:auto"></ul><details id="ignoredDuplicatePanel"><summary>Sugestões ignoradas</summary><ul id="ignoredDuplicateList"></ul></details><label>Cadastro principal<select id="duplicateKeep"><option value="">Selecione um anime</option></select></label><label>Duplicado<select id="duplicateDrop"><option value="">Selecione um anime</option></select></label><div id="duplicatePreview" class="duplicate-preview"></div><button id="duplicateConfirm" disabled>Unificar e preservar o progresso</button><p id="duplicateInfo" role="status"></p></details><details id="bulkPanel" class="migration"><summary>Importar vários animes do catálogo</summary><p>Adicione novos títulos com capas, como Pendente. Os já cadastrados serão ignorados. Ecchi é permitido. OVAs, hentai e conteúdo adulto explícito são excluídos pela classificação do catálogo. Filmes ficam na aba Filmes.</p><label>Quantidade de novos animes<select id="bulkAmount"><option value="50">50 animes</option><option value="100" selected>100 animes</option><option value="250">250 animes</option><option value="500">500 animes</option></select></label><div class="actions"><button id="bulkImport">Importar novos animes</button><button id="bulkStop" hidden>Pausar</button></div><p class="small">Mantenha o app aberto. Lotes grandes podem levar vários minutos. A pausa mantém os títulos já salvos.</p><p id="bulkInfo" role="status"></p><ul id="bulkWarnings" class="small" style="max-height:180px;overflow:auto"></ul></details><details id="seasonPanel" class="migration"><summary>Temporada japonesa e títulos</summary>
 <p id="seasonLabel">Temporada atual no Japão</p>
 <div class="actions" style="flex-wrap:wrap;justify-content:start"><button id="seasonImport">Importar temporada atual</button><button id="completeTitles">Corrigir nomes e completar títulos</button><button id="updateEpisodes">Atualizar total de episódios</button></div>
 <label class="inline" style="margin-top:12px"><input id="seasonAuto" type="checkbox"> Importar automaticamente neste aparelho</label>
 <p>Adiciona como Pendente, com capa e dois títulos quando disponíveis. Preserva seus cadastros. A verificação automática ocorre diariamente com o app aberto e também quando a temporada muda. Ative em cada aparelho desejado.</p>
-<p class="small">Catálogo: AniList · origem Japão · sem conteúdo adulto explícito. Pode incluir filmes, especiais e estreias previstas.</p>
+<p class="small">Catálogo: AniList · origem Japão · sem conteúdo adulto explícito. Sem OVAs. Filmes ficam na aba Filmes; especiais e estreias previstas podem ser incluídos.</p>
 <p id="seasonInfo" role="status"></p><ul id="seasonErrors" class="small" style="max-height:180px;overflow:auto"></ul></details></div></details>
 <div id="statusTabs" class="status-tabs" aria-label="Status da coleção exibida"></div>
 <section id="grid" aria-label="Cartões da estante"></section>
@@ -128,6 +128,7 @@ textarea { min-height:85px }
   <h2 id="editorTitle">Editar anime</h2>
   <label>Título principal <input id="title" required maxlength="1000"></label>
   <label>Título secundário <input id="alternate" maxlength="1000"></label>
+  <label>Formato<select id="mediaFormat"><option value="">Ainda não identificado</option><option value="TV">Série de TV</option><option value="TV_SHORT">Série curta</option><option value="MOVIE">Filme</option><option value="ONA">Série pela internet</option><option value="SPECIAL">Especial</option><option value="MUSIC">Clipe musical</option></select></label>
   <div class="row"><label>Status <select id="status" required></select></label><label>Nota (0 a 10)<select id="rating" aria-label="Nota de zero a dez"></select></label></div>
   <div class="row"><label>Último episódio visto <input id="episode" type="number" min="0" max="100000" value="0"></label>
   <label>Total de episódios (0 = indefinido) <input id="total" type="number" min="0" max="100000" value="0"></label></div>
@@ -140,7 +141,7 @@ textarea { min-height:85px }
   <div class="actions"><button id="cancel" type="button">Cancelar</button><button class="primary" id="save">Salvar na nuvem</button></div>
 </form>
 </dialog>
-<script src="cloud.js?v=13"></script>
+<script src="cloud.js?v=14"></script>
 <script>
 const el = id => document.getElementById(id);
 const editor = el('editor'), form = el('editForm');
@@ -197,7 +198,8 @@ function renderStatusTabs(){
  const container=el('statusTabs');container.replaceChildren();
  for(const status of ['',...statusNames]){
   const button=document.createElement('button');button.type='button';
-  const count=status?items.filter(item=>item.Status===status).length:items.length;
+  const category=typeof collectionCategoryItems==='function'?collectionCategoryItems():items;
+  const count=status?category.filter(item=>item.Status===status).length:category.length;
   button.textContent=(status||'Todos')+' ('+count+')';button.setAttribute('aria-pressed',String(el('filter').value===status));
   button.addEventListener('click',()=>{el('filter').value=status;page=0;render();});container.append(button);
  }
@@ -206,7 +208,8 @@ function render() {
   renderStatusTabs();
   const term = normalized(el('search').value.trim());
   const filter = el('filter').value;
-  const matches = items.filter(item => (!filter || item.Status === filter) &&
+  const category=typeof collectionCategoryItems==='function'?collectionCategoryItems():items;
+  const matches = category.filter(item => (!filter || item.Status === filter) &&
     (!el('onlyFavorites').checked || item.Favorite) &&
     (normalized(item.Title).includes(term) || normalized(item.AlternateTitle).includes(term)));
   matches.sort((a,b) => {
@@ -262,6 +265,8 @@ function edit(item) {
   el('editorTitle').textContent = item ? 'Editar anime' : 'Adicionar anime';
   el('title').value = item?.Title || '';
   el('alternate').value = item?.AlternateTitle || '';
+  el('mediaFormat').value=item?(item.Format||''):(typeof movieTabActive==='function' && movieTabActive()?'MOVIE':'');
+  el('mediaFormat').disabled=typeof isAppOwner==='function' && !isAppOwner();
   el('status').value = item?.Status || 'Pendente';
   el('episode').value = item?.Status === 'Assistido' && item.Total ? item.Total : item?.Episode || 0;
   el('total').value = item?.Total || 0;
@@ -296,7 +301,7 @@ form.addEventListener('submit', async event => {
     const alternate = el('alternate').value;
     const change = {
       Id: active?.Id, Revision: active?.Revision,
-      Title: el('title').value,
+      Title: el('title').value, Format:el('mediaFormat').value || null,
       AlternateTitle: active && alternate === active.AlternateTitle ? null : alternate,
       Status: el('status').value, Episode: Number(el('episode').value), Total: Number(el('total').value),
       Rating: parseRating(el('rating').value), Favorite: el('favorite').checked, Notes: el('notes').value,
@@ -327,7 +332,7 @@ el('next').addEventListener('click', () => { page++; render(); window.scrollTo(0
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(() => { if (!document.hidden) load(); }, 8000);
 </script>
-<script src="sharing.js?v=13"></script><script src="accounts.js?v=13"></script><script src="friends.js?v=13"></script><script src="recommendations.js?v=13"></script><script src="cloud-ui.js?v=13"></script><script src="season.js?v=13"></script><script src="bulk.js?v=13"></script><script src="duplicates.js?v=13"></script><script>
+<script src="sharing.js?v=14"></script><script src="accounts.js?v=14"></script><script src="friends.js?v=14"></script><script src="recommendations.js?v=14"></script><script src="cloud-ui.js?v=14"></script><script src="season.js?v=14"></script><script src="formats.js?v=14"></script><script src="bulk.js?v=14"></script><script src="duplicates.js?v=14"></script><script>
 function syncCompletedEpisodes(){if(el('status').value==='Assistido' && Number(el('total').value)>0) el('episode').value=el('total').value;}
 el('status').addEventListener('change',syncCompletedEpisodes);
 el('total').addEventListener('input',syncCompletedEpisodes);

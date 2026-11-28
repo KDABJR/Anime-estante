@@ -1,32 +1,25 @@
-ANIME ESTANTE 2.9.2 — Ignorar, remover sugestão unificada e respeitar numeração
+ANIME ESTANTE 2.10 — OVAs e Filmes
 
-ATUALIZAR
-1. Extraia AnimeEstante-Online-2.9.2.zip.
-2. No GitHub KDABJR/Anime-estante, abra Add file > Upload files e envie todos os arquivos extraídos na raiz, substituindo os anteriores. Não envie a pasta externa.
-3. Confirme em Commit changes, aguarde a publicação e reabra o aplicativo. No PC, use Ctrl+Shift+R se ainda aparecer a versão antiga. O cabeçalho mostrará 2.9.2.
-Esta correção não exige SQL novo. Mantém a estrutura 2.9 já instalada e as sugestões ignoradas já salvas.
+COMO ATUALIZAR
+1. No SQL Editor do Supabase, execute OVAs-e-Filmes-2.10.sql, fornecido junto desta atualização. É incremental: pressupõe as atualizações até 2.9 aplicadas. Não é necessário repetir scripts antigos.
+2. Extraia AnimeEstante-Online-2.10.zip e envie os arquivos extraídos para a raiz de KDABJR/Anime-estante, substituindo os anteriores. Não envie a pasta externa nem somente o ZIP. Confirme o Commit changes.
+3. Aguarde o GitHub Pages publicar. Reabra o app e confira 2.10 no cabeçalho. No PC, Ctrl+Shift+R pode ser necessário. O APK e o aplicativo Online do Windows usam o mesmo site; não precisam ser reinstalados.
+4. Entre como @KDAB. Em Coleção > Ferramentas da coleção > OVAs e filmes, clique em Organizar OVAs e filmes existentes. Mantenha o app aberto até terminar. Cadastros antigos sem identificador podem exigir várias consultas e levar alguns minutos.
 
-IGNORAR SUGESTÃO
-Foi reproduzido um problema no código publicado: o botão descartava silenciosamente o clique quando a atualização automática da coleção estava em andamento.
-O clique agora pode ser salvo durante essa leitura automática. O botão mostra Salvando… e fica temporariamente desabilitado.
-A sugestão só sai da lista depois que o servidor confirma a gravação. Se houver erro, ele aparece perto do botão, e o item permanece para tentar novamente.
-Se outra operação de escrita estiver em andamento, a tela avisa que é preciso aguardar, em vez de ignorar o clique sem resposta.
-A decisão permanece salva no banco e pode ser desfeita em Sugestões ignoradas > Voltar a analisar. Ignorar uma sugestão não muda o status dos animes.
+O QUE MUDA
+- Filmes recebem uma aba própria, com busca, filtros por status, favoritos, notas, datas e paginação. Eles deixam de aparecer na aba Coleção.
+- Notas, episódios, favoritos e status continuam individuais por conta. Consultar os filmes de um amigo continua sendo somente leitura.
+- Importações de temporada e em lote excluem OVAs na consulta e na conferência de cada resultado. Filmes novos entram como Pendente na aba Filmes e aparecem para as demais contas.
+- Séries pela internet (ONA), incluindo donghuas, continuam permitidas. Ecchi continua permitido; o filtro anterior de hentai/adulto explícito permanece.
+- O editor permite identificar manualmente um cadastro como Filme quando necessário. Só @KDAB altera o formato.
 
-UNIFICAR
-Depois que o servidor confirma a unificação, a sugestão e as outras sugestões que envolviam o registro removido saem imediatamente da lista. O app não espera uma releitura completa da coleção para mostrar o resultado.
-Os detalhes do cadastro principal são atualizados com uma consulta pontual. Uma atualização antiga em andamento não recoloca a duplicata na lista.
-Se a união falhar, a sugestão permanece e a mensagem explica o erro. Se a união terminar, mas a leitura dos detalhes falhar, a tela informa que a união foi concluída e que basta reabrir para atualizar os detalhes.
-As regras de preservação por conta e as cópias de segurança da versão anterior são mantidas.
-
-NUMERAÇÃO
-A varredura e a checagem de possíveis cadastros manuais respeitam a numeração antes de sugerir duplicatas: 2 com 2, 3 com 3, 7 com 7. Não sugerem 2 com 3 ou 7 com 5, inclusive quando os títulos estão em idiomas diferentes.
-São reconhecidos nomes como Season 2, 2nd Season, Temporada 2, Part 2, Cour 2 e o número simples ao final do título. Sem numeração identificada, o título é tratado como primeiro lançamento.
-O caso confirmado Spy x Family 2 / SPY×FAMILY Part 2 continua podendo ser revisado, mas temporadas e partes explicitamente diferentes são separadas na varredura.
-A lista continua sendo de possíveis duplicatas para revisão; nenhum par é unido sozinho. Os seletores manuais continuam disponíveis para casos específicos que você confirmar.
+VARREDURA DOS CADASTROS EXISTENTES
+O banco antigo não registrava o formato. Publicar o site e executar o SQL não identifica sozinho quais títulos antigos são OVAs ou filmes. O botão de organização consulta o AniList por identificador AniList/MyAnimeList em lotes; para registros sem identificador, exige uma correspondência exata e única de título.
+OVAs confirmados saem da coleção base, do catálogo comum e dos registros pessoais vinculados, mantendo uma cópia protegida dos dados anteriores no banco. Filmes são apenas classificados: não são apagados ou recriados e mantêm as avaliações e o progresso de cada pessoa.
+Títulos ambíguos ou não encontrados são preservados e listados em avisos; não são apagados por suposição. Interrupções podem ser retomadas repetindo a varredura, que ignora formatos já identificados. O banco também bloqueia OVAs identificados e tentativas de reimportar a mesma origem de um OVA removido.
+Novos imports já guardam o formato, dispensando repetir a varredura a cada importação normal.
 
 VERIFICAÇÃO
-O teste reproduziu o clique perdido durante a atualização automática antes da correção e passou depois dela. Foram testados o clique no botão real da interface simulada, o estado Salvando, a confirmação do servidor, erros exibidos junto do botão, persistência e restauração.
-Unificação: retirada imediata da sugestão confirmada, inclusive com atualização automática trocando os objetos locais; preservação diante de leitura antiga; consulta pontual dos detalhes.
-Numeração: My Hero Academia 7 não é sugerido com Boku no Hero Academia 5; 2 não é sugerido com 3; 2 com Part 2 permanece elegível; partes explicitamente diferentes não são agrupadas.
-Mantidos os testes de carregamento sem campos removidos, notas, cache de capas, importação e episódios. Nenhum registro real foi ignorado ou unido nesta sessão. A correção ainda precisa ser publicada por você, pois a integração do GitHub disponível não tem permissão de escrita.
+Testado em banco PostgreSQL local de testes: remoção de OVAs em várias contas, cópia protegida contendo notas e progresso, preservação de filmes e ONA, bloqueio de reimportação, permissões, versões desatualizadas e repetição segura do SQL.
+Testado em interface simulada com IDs reais da página: aba Filmes, filtros, contagens e paginação separados, consulta de amigos, classificação por identificadores, preservação de títulos ambíguos e importação com bloqueio de OVAs. Mantidas verificações de notas, cache de capas e duplicados.
+Os arquivos ainda precisam ser publicados e a varredura executada na conta real. Nenhum anime real foi removido nesta sessão.

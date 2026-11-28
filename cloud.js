@@ -74,9 +74,10 @@ if (callback.get('access_token')) {
 }
 let cloudRows = [];
 var collectionMutationVersion=0;
-function collectionItem(row){return {Id:row.id,Revision:row.updated_at,Title:row._display_title||row.title,AlternateTitle:row._display_alt!==undefined?row._display_alt||'':row.alternate_title||'',Status:row.status,Notes:row.notes,Episode:row.episode,Total:row.total,Rating:row.rating,Favorite:row.favorite,HasCover:!!row.cover_path,AddedAt:row.added_at};}
+function collectionItem(row){return {Id:row.id,Revision:row.updated_at,Format:typeof rowMediaFormat==='function'?rowMediaFormat(row):row.media_format||null,Title:row._display_title||row.title,AlternateTitle:row._display_alt!==undefined?row._display_alt||'':row.alternate_title||'',Status:row.status,Notes:row.notes,Episode:row.episode,Total:row.total,Rating:row.rating,Favorite:row.favorite,HasCover:!!row.cover_path,AddedAt:row.added_at};}
 function collectionSnapshot(){return {statuses:STATUSES,items:cloudRows.filter(row=>!row.deleted_at).map(collectionItem)};}
 async function cloudCollection() {
+  if(typeof loadMediaFormats==='function')await loadMediaFormats();
   const epoch=collectionMutationVersion;
   const rows = [];
   for (let offset = 0; ; offset += 500) {
@@ -135,6 +136,7 @@ async function saveCloud(change) {
     status: change.Status, episode: change.Status === 'Assistido' && change.Total > 0 ? change.Total : change.Episode, total: change.Total, rating: change.Rating,
     favorite: change.Favorite, notes: change.Notes, cover_path: cover
   };
+  if(typeof isAppOwner==='function' && isAppOwner() && change.Format!==undefined)row.media_format=change.Format;
   if(original && typeof isAppOwner==='function' && !isAppOwner()){row.title=original.title;row.alternate_title=original.alternate_title??null;}
   if (!STATUSES.includes(row.status) || !row.title || !Number.isInteger(row.episode) ||
       !Number.isInteger(row.total) || row.episode < 0 || row.total < 0 ||
@@ -153,6 +155,7 @@ async function saveCloud(change) {
   const fresh={...original,...row,...saved[0],_virtual:false};
   const index=cloudRows.findIndex(item=>item.id===id);
   if(index<0)cloudRows.push(fresh);else cloudRows[index]=fresh;
+  if(typeof rememberFormatRow==='function')rememberFormatRow(fresh);
   collectionMutationVersion++;
   return { Id: id, Item:collectionItem(fresh) };
 }
