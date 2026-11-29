@@ -106,11 +106,6 @@ function updateWatchLinkEditor(item){
  const provider=el('animeWatchProvider').value||'hianime';const entry=watchLinkEntry(item,provider);el('animeWatchUrl').value=entry?.url||'';el('copyAnimeWatchUrl').disabled=!entry;el('findAnimeWatchUrl').hidden=provider==='animesdigital';
  el('animeWatchLinkInfo').textContent=entry?'Link vinculado'+(entry.siteTitle?' · '+entry.siteTitle:'')+' · link salvo.':provider==='animesdigital'?'Escolha o anime no Animes Digital e confirme em Vincular a este anime.':'Link ainda não identificado. Você pode buscar automaticamente ou escolher a página no site.';
 }
-function renderWatchTile(card,item){
- const tile=document.createElement('div');tile.className='watch-tile';tile.append(card);
- const button=document.createElement('button');button.type='button';button.className='watch-card-button';button.textContent=watchLinkEntry(item)?'▶ Assistir':'▶ Encontrar e assistir';
- button.addEventListener('click',()=>openWatch(item));tile.append(button);return tile;
-}
 async function findCurrentWatchLink(){
  if(importing){el('animeWatchLinkInfo').textContent='Aguarde ou pause a importação antes de pesquisar um vínculo.';return;}
  if(!active)return;const item=active;el('findAnimeWatchUrl').disabled=true;el('animeWatchLinkInfo').textContent='Buscando o lançamento correspondente…';

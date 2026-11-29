@@ -8,7 +8,7 @@ function watchIdentity(){
  return user;
 }
 function persistWatchLinks(){const user=watchIdentity();if(user)try{localStorage.setItem(WATCH_LINK_KEY+':'+user,JSON.stringify(watchLinkCache));}catch{}}
-function watchSyncError(error){return /anime_watch_.*(schema cache|does not exist)|Could not find.*anime_watch_/i.test(error.message)?(isAppOwner()?'Para sincronizar os links, execute Assistir-2.13.sql no Supabase uma vez. Os links locais continuam disponíveis.':'A sincronização de links precisa ser ativada pela @KDAB. Seus links ficam guardados neste aparelho.'):error.message+' O link continua salvo neste aparelho; use Sincronizar links para tentar novamente.';}
+function watchSyncError(error){return /anime_watch_.*(schema cache|does not exist)|Could not find.*anime_watch_/i.test(error.message)?(isAppOwner()?'Para sincronizar os links, execute Assistir-Compartilhado-2.14.sql no Supabase uma vez. Os links locais continuam disponíveis.':'A sincronização de links precisa ser ativada pela @KDAB. Seus links ficam guardados neste aparelho.'):error.message+' O link continua salvo neste aparelho; use Sincronizar links para tentar novamente.';}
 const watchOriginalEntry=watchLinkEntry;
 watchLinkEntry=function(item,provider='hianime'){watchIdentity();return watchOriginalEntry(item,provider);};
 async function saveWatchCloudLink(item,url){
@@ -17,9 +17,9 @@ async function saveWatchCloudLink(item,url){
  const task=previous.catch(()=>{}).then(async()=>{
   if(session?.user?.id!==user||watchLinkCache[key]!==entry)return;
   try{
-   await shelfRPC('anime_watch_link_set',{p_anime:item.Id,p_provider:watchProvider(url),p_url:url});
+   const result=await shelfRPC('anime_watch_link_set',{p_anime:item.Id,p_provider:watchProvider(url),p_url:url});
    if(session?.user?.id!==user||watchLinkCache[key]!==entry)return;
-   entry.pending=false;persistWatchLinks();updateWatchLinkEditor(item);
+   entry.shared=result?.shared===true;entry.pending=false;persistWatchLinks();updateWatchLinkEditor(item);
   }catch(error){if(session?.user?.id===user&&watchLinkCache[key]===entry){entry.pending=true;persistWatchLinks();el('watchLinksInfo').textContent=watchSyncError(error);if(active?.Id===item.Id)el('animeWatchLinkInfo').textContent=watchSyncError(error);}}
  });
  watchCloudTasks.set(identity,task);await task;if(watchCloudTasks.get(identity)===task)watchCloudTasks.delete(identity);
@@ -30,7 +30,7 @@ rememberAnimeLink=function(item,url,method,siteTitle=''){
  persistWatchLinks();updateWatchLinkEditor(item);void saveWatchCloudLink({...item},url);return true;
 };
 const watchOriginalUpdateEditor=updateWatchLinkEditor;
-updateWatchLinkEditor=function(item){watchOriginalUpdateEditor(item);if(active?.Id!==item.Id)return;const entry=watchLinkEntry(item,el('animeWatchProvider').value||'hianime');if(entry)el('animeWatchLinkInfo').textContent=entry.pending?'Link salvo neste aparelho · sincronização pendente.':'Link sincronizado entre seus aparelhos'+(entry.siteTitle?' · '+entry.siteTitle:'')+'.';};
+updateWatchLinkEditor=function(item){watchOriginalUpdateEditor(item);if(active?.Id!==item.Id)return;const entry=watchLinkEntry(item,el('animeWatchProvider').value||'hianime');if(entry)el('animeWatchLinkInfo').textContent=entry.pending?'Link salvo neste aparelho · sincronização pendente.':(entry.shared?'Link disponível para todas as contas.':'Link sincronizado entre seus aparelhos.')+(entry.siteTitle?' · '+entry.siteTitle:'');};
 async function loadWatchCloudLinks(list,force=false){
  const user=watchIdentity(),generation=watchCloudGeneration;if(!user)return;
  const unique=[...new Map(list.filter(item=>item?.Id&&item.Format!=='OVA').map(item=>[item.Id,item])).values()];
@@ -44,7 +44,7 @@ async function loadWatchCloudLinks(list,force=false){
     for(const provider of ['hianime','animesdigital']){
      const key=item.Id+'|'+provider;if(watchLinkCache[key]?.pending)continue;
      const row=rows.find(row=>row.anime_id===item.Id&&row.provider===provider&&bindableWatchUrl(row.url)&&watchProvider(row.url)===provider);
-     if(row)watchLinkCache[key]={url:row.url,method:'cloud',fingerprint:watchFingerprint(item),checkedAt:row.updated_at,pending:false};else delete watchLinkCache[key];
+     if(row)watchLinkCache[key]={url:row.url,method:'cloud',fingerprint:watchFingerprint(item),checkedAt:row.updated_at,shared:row.shared===true,pending:false};else delete watchLinkCache[key];
     }watchCloudReads.set(item.Id,Date.now());updateWatchLinkEditor(item);
    }persistWatchLinks();
   }catch(error){if(session?.user?.id===user){el('watchLinksInfo').textContent=watchSyncError(error);for(const item of batch)watchCloudReads.set(item.Id,Date.now());}return;}
