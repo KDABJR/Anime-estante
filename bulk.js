@@ -1,8 +1,8 @@
 'use strict';
-const bulkQuery=`query($page:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,format_not_in:[OVA],genre_not_in:["Hentai"],sort:POPULARITY_DESC){id idMal format isAdult genres title{romaji english native} synonyms episodes coverImage{large}}}}`;
-const bulkHiMetadataQuery=`query($ids:[Int]){Page(page:1,perPage:50){media(type:ANIME,idMal_in:$ids){id idMal format isAdult genres countryOfOrigin title{romaji english native} synonyms episodes coverImage{large}}}}`;
+const bulkQuery=`query($page:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,format_in:[TV,TV_SHORT,ONA,MOVIE],genre_not_in:["Hentai"],sort:POPULARITY_DESC){id idMal format isAdult genres tags{name isAdult rank} title{romaji english native} synonyms episodes coverImage{large}}}}`;
+const bulkHiMetadataQuery=`query($ids:[Int]){Page(page:1,perPage:50){media(type:ANIME,idMal_in:$ids){id idMal format isAdult genres countryOfOrigin tags{name isAdult rank} title{romaji english native} synonyms episodes coverImage{large}}}}`;
 let bulkStopRequested=false,bulkRunning=false;
-function bulkAllowed(media){return media.format!=='OVA'&&media.isAdult!==true&&!(media.genres||[]).some(genre=>String(genre).toLowerCase()==='hentai');}
+function bulkAllowed(media){return importFormatAllowed(media)&&media.isAdult!==true&&!(media.genres||[]).some(genre=>String(genre).toLowerCase()==='hentai');}
 function bulkAccount(user){if(!user||session?.user?.id!==user||!isAppOwner()||sharingReadonly)throw new Error('A conta ou coleção mudou. A importação foi interrompida.');}
 async function bulkCatalog(query,variables,onProgress){
  try{return await catalog(query,variables);}catch(error){
@@ -71,7 +71,7 @@ async function importBulk(target,onProgress,includeHi=true){
     }else if(!result.existing&&result.failures.length&&++writeErrors>=3)throw new Error('Três títulos seguidos não puderam ser salvos. Confira os avisos; '+stats.added+' já foram adicionados.');
    }
   }
-  stats.message=stats.added+' adicionados como Pendente (catálogo: '+stats.catalogAdded+' · HiAnime: '+stats.hiAdded+') · '+stats.existing+' existentes preservados · '+stats.blocked+' OVAs/adultos/hentai ignorados.'+(stats.unverified?' '+stats.unverified+' sem identificação confirmada.':'')+(bulkStopRequested?' Importação pausada; os já adicionados foram mantidos.':'');
+  stats.message=stats.added+' adicionados como Pendente (catálogo: '+stats.catalogAdded+' · HiAnime: '+stats.hiAdded+') · '+stats.existing+' existentes preservados · '+stats.blocked+' OVAs/especiais/outros formatos/adultos/hentai ignorados.'+(stats.unverified?' '+stats.unverified+' sem identificação confirmada.':'')+(bulkStopRequested?' Importação pausada; os já adicionados foram mantidos.':'');
   return stats;
  }catch(error){error.importSummary=stats;throw error;}
  finally{if(gateOpen)endHiImport();}

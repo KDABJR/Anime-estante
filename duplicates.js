@@ -22,6 +22,7 @@ function duplicateNumber(row){
   const manual=!season&&!part?title.match(/\s+(\d{1,2})\s*$/):null;
   if(season||part||manual)return {number:Number((season||part||manual)[1]),season:season?Number(season[1]):null,part:part?Number(part[1]):null};
  }
+ if(typeof rowRelease==='function'){const release=rowRelease(row);if(release.explicit)return{number:release.number,season:null,part:null};}
  return {number:1,season:null,part:null};
 }
 function sameDuplicateNumber(a,b){const x=duplicateNumber(a),y=duplicateNumber(b);return x.number===y.number && !(x.season!==null&&y.season!==null&&x.season!==y.season) && !(x.part!==null&&y.part!==null&&x.part!==y.part);}
@@ -83,28 +84,7 @@ async function ignoreDuplicatePair(left,right,ignore,feedback=null){
  }catch(error){say('Não foi possível salvar: '+error.message);}
  finally{importing=false;if(feedback?.button){feedback.button.disabled=false;feedback.button.textContent=oldLabel;}if(typeof applySharingAccess==='function')applySharingAccess();}
 }
-async function scanDuplicates(){
- if(!isAppOwner()||sharingReadonly||importing||pending||loading||editor.open)return;
- importing=true;el('scanDuplicates').disabled=true;el('duplicateScanInfo').textContent='Atualizando a coleção para iniciar a varredura…';
- try{
-  await cloudCollection();await Promise.all([loadImportAliases(),loadIgnoredDuplicates()]);
-  const rows=duplicateRows(),groups=new Map();
-  for(const row of rows){const keys=new Set();
-   for(const name of [row.title,row.alternate_title].filter(Boolean)){keys.add('name:'+nameKey(name));keys.add('name:'+firstSeasonKey(name));keys.add('family:'+franchiseKey(name));}
-   if(row.seasonal_source)keys.add('source:'+row.seasonal_source.replace(/\/$/,''));
-   if(row.cover_path&&/^[a-f0-9]{64}\./i.test(row.cover_path.split('/').pop()))keys.add('cover:'+row.cover_path.split('/').pop());
-   for(const key of keys){if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}
-  }
-  const seen=new Set(),results=[];let compared=0;
-  for(const group of groups.values())for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++){
-   const key=duplicatePairKey(group[i].id,group[j].id);if(seen.has(key))continue;seen.add(key);
-   const reason=duplicatePairReason(group[i],group[j]);if(reason){const [left,right]=[group[i],group[j]].sort((a,b)=>a.added_at&&b.added_at?Date.parse(a.added_at)-Date.parse(b.added_at):a.id.localeCompare(b.id));results.push({left:left.id,right:right.id,reason});}
-   if(++compared%250===0){el('duplicateScanInfo').textContent='Analisando '+rows.length+' registros · '+compared+' comparações…';await new Promise(resolve=>setTimeout(resolve,0));}
-  }
-  duplicateScanResults=results;duplicateScanReady=true;renderDuplicates();el('duplicateInfo').textContent='Varredura concluída em '+rows.length+' animes. Nenhum registro foi unido automaticamente.';
- }catch(error){el('duplicateScanInfo').textContent=error.message;}
- finally{importing=false;el('scanDuplicates').disabled=false;}
-}
+async function scanDuplicates(){return runDuplicateVerification();}
 async function previewDuplicatePair(){
  const ticket=++duplicatePreviewTicket;duplicatePreviewUrls.forEach(URL.revokeObjectURL);duplicatePreviewUrls=[];
  const keep=cloudRows.find(r=>r.id===el('duplicateKeep').value),drop=cloudRows.find(r=>r.id===el('duplicateDrop').value);

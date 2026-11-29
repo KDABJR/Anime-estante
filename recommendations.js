@@ -41,7 +41,7 @@ async function markRecommendationSeen(status='Assistido',rec=recommendationData?
  try{
   const result=await shelfRPC('anime_recommendation_status',{p_source_user:rec.source_user,p_source_anime:rec.source_anime,p_status:status});if(result.kept_finished)failure='Esse anime já foi marcado como Assistido em sua conta. O status foi preservado.';
   sharingTarget='';sharingReadonly=false;lastData='';page=0;
-  el('filter').value='';el('search').value='';el('onlyFavorites').checked=false;
+  el('filter').value='';el('search').value='';el('onlyFavorites').checked=false;el('categoryFilter').value='';
   el('recommendationInfo').textContent='Marcado como Assistido na sua conta.';
  }catch(error){failure=error.message;el('recommendationInfo').textContent=error.message;}
  finally{importing=false;el('recommendationSeen').disabled=el('recommendationWant').disabled=false;await load();await refreshRecommendations(true);el('recommendationInfo').textContent=failure||(status==='Quero assistir'?'Adicionado a Quero assistir apenas na sua conta.':'Marcado como Assistido apenas na sua conta.');}
@@ -49,7 +49,7 @@ async function markRecommendationSeen(status='Assistido',rec=recommendationData?
 function viewRecommendation(rec=recommendationData?.recommendation){
  if(!rec)return;
  if(importing||pending||loading||recommendationBusy||editor.open){el('recommendationInfo').textContent='Aguarde a atualização terminar.';return;}
- sharingTarget=rec.source_user;sharingReadonly=true;lastData='';page=0;el('filter').value='';el('onlyFavorites').checked=false;el('search').value=rec.title;
+ sharingTarget=rec.source_user;sharingReadonly=true;lastData='';page=0;el('filter').value='';el('onlyFavorites').checked=false;el('categoryFilter').value='';el('search').value=rec.title;
  selectAppTab('collection');applySharingAccess();load();
 }
 el('recommendedTabButton').addEventListener('click',()=>selectAppTab('recommended'));
@@ -60,9 +60,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRec
 
 el('recommendationWant').addEventListener('click',()=>markRecommendationSeen('Quero assistir'));
 
-function recommendationAmount(){const user=session?.user?.id;if(recommendationLimitUser!==user){recommendationLimitUser=user;let amount=10;try{amount=Number(localStorage.getItem('anime-estante-recommendation-amount:'+user))||10;}catch{}el('recommendationAmount').value=String(Math.max(1,Math.min(10,amount)));}return Math.max(1,Math.min(10,Number(el('recommendationAmount').value)||10));}
+function recommendationAmount(){return 10;}
 function clearExtraRecommendations(){for(const url of recommendationExtraUrls)URL.revokeObjectURL(url);recommendationExtraUrls=[];recommendationExtraButtons=[];el('recommendationExtraList').replaceChildren();}
 function renderExtraRecommendations(list,ticket,user){for(const rec of list){const card=document.createElement('article');card.className='recommendation-card';const art=textNode('div',rec.cover_path?'Carregando capa…':'Sem capa','recommendation-art'),body=textNode('div','','recommendation-body');body.append(textNode('span','PARA A SUA PRÓXIMA MARATONA','recommendation-kicker'),textNode('h3',rec.title));if(rec.alternate_title)body.append(textNode('p',rec.alternate_title,'small'));body.append(textNode('p',watcherNames(rec.watchers)+(rec.watcher_count===1?' já assistiu a este anime.':' já assistiram a este anime.')),textNode('p','Média de quem avaliou: '+formatRating(rec.average)+'/10 · '+rec.rating_count+' avaliação(ões)','recommendation-score'),textNode('p',rec.total?rec.total+' episódios':'Total de episódios ainda não informado','small'));const actions=textNode('div','','actions');for(const [label,action] of [[rec.own_status==='Quero assistir'?'Na sua lista de Quero assistir':'Quero assistir',()=>markRecommendationSeen('Quero assistir',rec)],['Já assisti',()=>markRecommendationSeen('Assistido',rec)],['Ver na coleção de quem assistiu',()=>viewRecommendation(rec)]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.disabled=label==='Na sua lista de Quero assistir';button.addEventListener('click',action);actions.append(button);recommendationExtraButtons.push(button);}body.append(actions);card.append(art,body);el('recommendationExtraList').append(card);if(rec.cover_path)loadExtraRecommendationCover(rec,art,ticket,user);}}
 async function loadExtraRecommendationCover(rec,art,ticket,user){try{const response=await send('/storage/v1/object/authenticated/anime-covers/'+rec.cover_path.split('/').map(encodeURIComponent).join('/'));const blob=await response.blob();if(ticket!==recommendationTicket||session?.user?.id!==user)return;const image=new Image();image.alt='Capa de '+rec.title;const url=URL.createObjectURL(blob);recommendationExtraUrls.push(url);image.src=url;art.replaceChildren(image);}catch{if(ticket===recommendationTicket)art.textContent='Capa indisponível';}}
-for(let amount=1;amount<=10;amount++)el('recommendationAmount').add(new Option(String(amount),String(amount)));el('recommendationAmount').value='10';
-el('recommendationAmount').addEventListener('change',()=>{if(!session||importing||pending)return;try{localStorage.setItem('anime-estante-recommendation-amount:'+session.user.id,el('recommendationAmount').value);}catch{}recommendationLimitUser=session.user.id;recommendationTicket++;recommendationBusy=false;refreshRecommendations(true).catch(()=>{});});

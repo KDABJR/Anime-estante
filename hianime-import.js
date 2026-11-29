@@ -11,5 +11,5 @@ window.chrome?.webview?.addEventListener('message',event=>{
  const waiting=hiImportRequests.get(message.requestId);if(!waiting)return;clearTimeout(waiting.timer);hiImportRequests.delete(message.requestId);
  if(message.error)waiting.reject(new Error(message.error));else waiting.resolve(message.data||true);
 });
-function hiProviderAllowed(item){return Number.isInteger(item.malId)&&item.malId>0&&String(item.format).toUpperCase()!=='OVA'&&!String(item.rating||'').toLowerCase().includes('hentai')&&!(item.genres||[]).some(genre=>String(genre).toLowerCase()==='hentai');}
+function hiProviderAllowed(item){return Number.isInteger(item.malId)&&item.malId>0&&['TV','TV SHORT','TV_SHORT','ONA','MOVIE'].includes(String(item.format).toUpperCase())&&!String(item.rating||'').toLowerCase().includes('hentai')&&!(item.genres||[]).some(genre=>String(genre).toLowerCase()==='hentai');}
 function endHiImport(){window.chrome?.webview?.postMessage({type:'endHiAnimeImport'});}

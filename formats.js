@@ -33,42 +33,6 @@ function exactFormatMatch(row,candidates){
  const matches=candidates.filter(media=>MEDIA_FORMATS.includes(media.format) && mediaNames(media).some(name=>keys.has(nameKey(name))));
  return matches.length===1?matches[0]:null;
 }
-async function organizeMediaFormats(){
- if(!isAppOwner()||sharingReadonly||importing||pending||editor.open)return;
- importing=true;el('organizeFormats').disabled=true;el('formatWarnings').replaceChildren();
- let classified=0,removed=0,movies=0;const warnings=[];
- try{
-  await cloudCollection();
-  const rows=cloudRows.filter(row=>!row.deleted_at && !rowMediaFormat(row));
-  const groups={id:[],idMal:[],search:[]};
-  for(const row of rows){const source=sourceIdentity(row);groups[source?.kind||'search'].push({row,source});}
-  async function apply(row,media){
-   if(!media||!MEDIA_FORMATS.includes(media.format)){warnings.push(row.title+' — formato não confirmado; cadastro preservado.');return;}
-   try{
-    if(row._virtual)await saveVirtualMetadata(row,{});
-    const result=await shelfRPC('anime_classify_format',{p_anime:row.id,p_revision:row.updated_at,p_format:media.format});
-    classified++;if(media.format==='MOVIE')movies++;
-    if(result.removed){removed++;row.deleted_at=new Date().toISOString();row.media_format='OVA';}
-    else Object.assign(row,result.item);
-    rememberFormatRow(row);collectionMutationVersion++;
-   }catch(error){warnings.push(row.title+' — '+error.message);}
-  }
-  for(const kind of ['id','idMal'])for(let start=0;start<groups[kind].length;start+=50){
-   el('formatInfo').textContent='Consultando formatos · '+classified+'/'+rows.length+' · '+removed+' OVA(s) removido(s)';
-   const batch=groups[kind].slice(start,start+50),ids=[...new Set(batch.map(entry=>entry.source.id))];
-   const data=await catalog(`query($ids:[Int]){Page(page:1,perPage:50){media(type:ANIME,${kind}_in:$ids){${formatFields}}}}`,{ids});
-   for(const entry of batch)await apply(entry.row,data.media.find(media=>media[kind]===entry.source.id));
-  }
-  for(const {row} of groups.search){
-   el('formatInfo').textContent='Verificando cadastro antigo · '+row.title;
-   const data=await catalog(`query($search:String){Page(page:1,perPage:10){media(type:ANIME,search:$search){${formatFields}}}}`,{search:row.title});
-   await apply(row,exactFormatMatch(row,data.media));
-  }
-  el('formatInfo').textContent=classified+' classificados · '+removed+' OVA(s) removido(s) · '+movies+' filme(s) separado(s).'+(warnings.length?' Confira os avisos abaixo.':'');
- }catch(error){el('formatInfo').textContent=error.message+' As alterações concluídas foram salvas; você pode repetir a varredura.';}
- finally{
-  for(const warning of warnings){const li=document.createElement('li');li.textContent=warning;el('formatWarnings').append(li);}
-  formatCacheAt=0;importing=false;el('organizeFormats').disabled=false;lastData='';await load();
- }
-}
+async function organizeMediaFormats(){return runFormatVerification();}
 el('organizeFormats').addEventListener('click',organizeMediaFormats);
+

@@ -1,5 +1,5 @@
 'use strict';
-const seasonQuery = `query($page:Int,$season:MediaSeason,$year:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} media(type:ANIME,season:$season,seasonYear:$year,countryOfOrigin:"JP",isAdult:false,format_not_in:[OVA],sort:ID){id idMal format countryOfOrigin title{romaji english native} synonyms episodes coverImage{large}}}}`;
+const seasonQuery = `query($page:Int,$season:MediaSeason,$year:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} media(type:ANIME,season:$season,seasonYear:$year,countryOfOrigin:"JP",isAdult:false,format_in:[TV,TV_SHORT,ONA,MOVIE],sort:ID){id idMal format countryOfOrigin isAdult genres tags{name isAdult rank} title{romaji english native} synonyms episodes coverImage{large}}}}`;
 const nameQuery = `query($search:String){Page(page:1,perPage:10){media(type:ANIME,search:$search){id idMal title{romaji english native} synonyms}}}`;
 let catalogRequestAt = 0;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -98,7 +98,7 @@ async function importMediaList(media,onProgress,label,onlyNew=false){
     onProgress((index+1)+'/'+media.length+' · '+title);
     try {
       if(!title)throw new Error('Título romanizado ou em inglês indisponível.');
-      if(item.format==='OVA' || item.isAdult===true || (item.genres||[]).some(g=>g.toLowerCase()==='hentai'))continue;
+      if(!importFormatAllowed(item) || item.isAdult===true || (item.genres||[]).some(g=>g.toLowerCase()==='hentai'))continue;
       const row=matchingRow(item,cloudRows);
       if(row) {
         existing++;
@@ -125,7 +125,7 @@ async function importMediaList(media,onProgress,label,onlyNew=false){
         headers:{'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=representation'},body:JSON.stringify(rowToAdd)});
       const inserted=await response.json();
       cloudRows.push(inserted[0] || rowToAdd);
-      if(inserted.length) added++; else existing++;
+      if(inserted.length){added++;try{if(typeof saveCatalogDetails==='function')await saveCatalogDetails(inserted[0],item);}catch(error){failures.push(title+' — categorias: '+error.message);}}else existing++;
     } catch(error){failures.push(title+' — '+error.message);}
   }
   return {added,existing,updated,message:label+': '+added+' adicionados como Pendente · '+existing+' já cadastrados · '+updated+' complementados.',failures};
@@ -163,6 +163,7 @@ function seasonPreference(userId) {return 'anime-season-jp:'+userId;}
 function readSeasonPreference(userId) {try{return JSON.parse(localStorage.getItem(seasonPreference(userId))) || {};}catch{return {};}}
 function writeSeasonPreference(userId,value){localStorage.setItem(seasonPreference(userId),JSON.stringify(value));}
 async function seasonalJob(kind) {
+  if(kind==='titles')return runTitleVerification();
   if((typeof isAppOwner==='function' && !isAppOwner()) || importing || pending || loading || editor.open || !session || (typeof sharingReadonly!=='undefined' && sharingReadonly)) return false;
   importing=true;
   const buttons=['seasonImport','completeTitles','add','seasonAuto','updateEpisodes'];

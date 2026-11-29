@@ -1,41 +1,41 @@
-ANIME ESTANTE 2.16 — IMPORTAÇÃO CONJUNTA COM ANDAMENTO VISÍVEL
+ANIME ESTANTE 2.17 — CATEGORIAS E VERIFICAÇÕES COM PROGRESSO
 
-COMO ATUALIZAR
-1. A correção 2.16 não exige SQL novo. Se você já usa a 2.15, basta atualizar o app. Atualizar-2.15.sql continua incluído para quem ainda não aplicou essa atualização; requer as anteriores até a 2.12 e pode ser repetido com segurança.
-2. Android: instale AnimeEstante-Android-2.16.apk por cima do aplicativo principal, sem desinstalar o anterior. Mantém pacote, assinatura e login. Requer Android 9 ou mais recente.
-3. PC: extraia TODO o ZIP AnimeEstante-PC-2.16.zip e abra AnimeEstante.exe. Mantenha as DLLs e avisos de licença na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil das versões anteriores é mantido.
-4. A interface nova já está dentro dos dois pacotes; os dados continuam online e o PC pode ficar desligado. Para atualizar também o navegador, envie os arquivos extraídos de AnimeEstante-Online-2.16.zip para a raiz do repositório KDABJR/Anime-estante. A publicação automática pelo conector GitHub não estava disponível.
+ATUALIZAÇÃO
+1. No SQL Editor do seu projeto Supabase, execute Atualizar-2.17.sql uma vez, selecionando todo o conteúdo. Requer as atualizações anteriores até a 2.12; inclui 2.13/2.14/2.15 e pode ser repetido. Preserva contas, amizades, coleção, notas, capas e progresso. Cria o armazenamento das categorias e identificações; não inicia varreduras nem remove títulos ao ser executado.
+2. Android: instale AnimeEstante-Android-2.17.apk por cima do app principal, sem desinstalar. Mantém pacote, assinatura e login. Requer Android 9 ou posterior.
+3. PC: extraia TODO o ZIP AnimeEstante-PC-2.17.zip em uma pasta e abra AnimeEstante.exe. Mantenha as DLLs e licenças na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil das versões anteriores é mantido.
+4. Os aplicativos contêm a interface nova. Para atualizar também o navegador, extraia AnimeEstante-Online-2.17.zip e publique seus arquivos na raiz do repositório KDABJR/Anime-estante. O SQL e a publicação no GitHub não foram feitos automaticamente nesta entrega.
 
-IMPORTAR VÁRIOS ANIMES
-Na conta @KDAB, abra Configurações > Ferramentas da coleção > Importar vários animes. Escolha 50, 100, 250 ou 500 novos títulos. A opção Incluir também títulos encontrados no HiAnime já vem marcada. Existe um único botão: Importar novos animes.
-O catálogo AniList e o HiAnime são consultados no mesmo lote. Os títulos são intercalados para que ambas as fontes possam contribuir. Os encontrados no HiAnime são confirmados no catálogo para obter títulos legíveis, capas, episódios e classificação. Se uma consulta falhar, aparece um aviso e a outra fonte continua quando possível. Sem identificação segura, o título é ignorado e informado nos avisos.
-Cada clique mostra uma resposta imediata. Se a coleção ainda estiver carregando, a importação entra na fila, mostra esse aviso e aguarda. O botão Pausar fica disponível; ele conclui a consulta ou gravação atual e mantém os animes já salvos. A contagem e a etapa atual aparecem abaixo do botão. Lotes grandes podem levar vários minutos, especialmente quando muitos títulos já existem.
-Somente novos cadastros são adicionados, como Pendente e sem nota ou episódios assistidos. Cadastros existentes, removidos e unificados são comparados antes de gravar; suas capas, nomes, datas e dados pessoais são preservados. Possíveis duplicados manuais aparecem como avisos para revisão. OVAs, hentai e conteúdo adulto explícito são excluídos pela classificação do catálogo; ecchi é permitido. Filmes ficam na aba Filmes.
-O HiAnime requer o aplicativo atualizado para PC ou Android. No navegador, a importação continua pelo catálogo e informa essa limitação. Desmarcar Incluir também títulos encontrados no HiAnime usa apenas o catálogo. Links do HiAnime são vinculados aos novos cadastros quando a identificação e o lançamento correspondem com segurança.
-Nenhuma importação é iniciada apenas ao instalar ou entrar no aplicativo. Clique em Importar novos animes para começar.
+CATEGORIAS
+O filtro Categoria mostra Todas as categorias e as categorias já preenchidas, como Aventura, Ação, Romance, Fantasia e Isekai. Combina com busca, status, favoritos, ordenação e páginas. Um anime pode pertencer a várias categorias, que também aparecem nos detalhes.
+Para preencher os títulos já cadastrados, use Configurações > Ferramentas da coleção > Categorias dos animes > Preencher categorias existentes na conta @KDAB. Os gêneros e temas reconhecidos ficam disponíveis às outras contas. Títulos sem identificação segura aparecem nos avisos. Novas importações já tentam guardar as categorias.
+As categorias são metadados compartilhados. Status, notas, favoritos, episódios e anotações continuam individuais. A manutenção do catálogo permanece exclusiva da @KDAB.
 
-ÚLTIMO EPISÓDIO ASSISTIDO
-Abra a capa do anime, clique em Assistir e use o campo Último episódio assistido. Informe, por exemplo, 8 e clique em Salvar progresso (PC) ou Salvar (Android). O aplicativo só confirma depois de a nuvem responder: a capa passa a mostrar Assistindo e episódio 8 na sua conta, sem mudar notas, favoritos, anotações nem os dados de outras pessoas.
-O campo é preenchido com o progresso atual. Aceita números inteiros de 0 até o total conhecido; se o total não foi informado, aceita até 100000. Salvar este campo usa Assistindo, inclusive ao informar o último episódio. Para concluir como Assistido, use a edição normal do anime.
-O vídeo continua aberto ao salvar. Em uma coleção de outra pessoa, o progresso fica bloqueado; abra o mesmo anime na sua própria coleção. Em caso de erro de conexão ou edição em outro aparelho, não é exibida uma confirmação falsa. Atualize a coleção e abra novamente o anime antes de tentar outra vez.
+PROGRESSO E PAUSA
+Duplicados, organização de OVAs e filmes, correção de nomes, capas ausentes e categorias têm Pausar, barra de 0% a 100% e processados/total. Durante a preparação, a barra é indeterminada até conhecer o total. Duplicados mostra duas etapas identificadas: confirmar identidades e comparar candidatos; cada etapa tem seu progresso.
+Pausar conclui a consulta ou gravação em andamento e preserva os resultados salvos. Para continuar, clique novamente na ferramenta: capas, categorias e formatos concluídos são pulados, e identificações confirmadas são reaproveitadas. As comparações de duplicados podem ser refeitas usando esses dados. Uma consulta pendente pode levar até o limite de tempo de rede antes de pausar.
+Fechar o app mantém o que já foi salvo na nuvem. Casos com falha ou correspondência incerta continuam pendentes.
 
-CONFIGURAÇÕES
-Links para assistir e Ferramentas da coleção foram movidos da Coleção para a nova aba Configurações. Todas as pessoas podem consultar os vínculos e sincronizar seus links. As ferramentas de adicionar/importar, organizar formatos e duplicados continuam restritas à @KDAB.
-O botão Assistir permanece apenas dentro do anime. A ordenação continua ao lado dos status, com ajuste para telas menores.
+FORMATOS
+Formatos confirmados de séries e filmes ficam registrados. A próxima organização consulta somente títulos sem formato confirmado. Filmes ficam na aba Filmes. A organização dos OVAs existentes mantém o comportamento anterior: remove somente OVAs confirmados, com cópia protegida no banco. Especiais já cadastrados permanecem.
 
-VISUAL DO PC
-A navegação Estante / Assistir usa abas escuras e detalhes roxos, junto com campos e botões do player. A barra de título usa a aparência escura quando compatível com a versão do Windows; mantém minimizar, maximizar, fechar e o redimensionamento normal. Os controles reorganizam as linhas ao reduzir a janela. A tela cheia esconde a navegação e os controles externos.
+IMPORTAÇÃO
+O botão Importar novos animes consulta o catálogo e, se marcado, também o HiAnime. Aceita séries nos formatos TV, TV_SHORT e ONA (incluindo donghuas e animações coreanas) e filmes MOVIE. Exclui OVAs, especiais, clipes musicais, formatos desconhecidos, hentai e conteúdo adulto explícito pela classificação do catálogo. Ecchi é permitido. A regra vale para lotes e temporada manual/automática.
+Novos cadastros entram como Pendente. Os existentes, removidos e unificados são comparados antes de gravar; capas, notas, datas e progresso cadastrados são preservados. O HiAnime é uma fonte adicional de descobertas, confirmadas no catálogo. No navegador essa consulta nativa não está disponível, e a importação continua pelo catálogo.
+
+CAPAS AUSENTES
+Configurações > Ferramentas da coleção > Capas ausentes > Buscar capas ausentes verifica os títulos que não têm capa e tenta obter a imagem da mesma temporada/parte. Nunca substitui uma capa cadastrada. Não altera nomes, notas ou progresso. Os casos não resolvidos aparecem nos avisos. As capas salvas ficam na coleção online.
+
+DUPLICADOS
+A varredura cruza identificadores e nomes alternativos confirmados, inclusive subtítulos oficiais e numeração manual. O caso BLACK LAGOON: The Second Barrage / Black Lagoon 2 foi coberto nos testes. Temporadas explicitamente diferentes, como 2 e 3, continuam separadas. Capas parecidas não bastam para unir registros. A ferramenta sugere; revise antes de Unificar. Ignorar sugestão continua salvo.
 
 RECOMENDADOS
-Escolha de 1 a 10 animes pelo seletor Quantidade. O padrão é 10; se houver menos títulos elegíveis, serão exibidos os disponíveis, sem repetições. A escolha fica salva neste aparelho para a conta utilizada.
-A seleção muda em janelas de 2 horas, calculadas no servidor, e mostra a hora da próxima troca. Usa as notas de pessoas que você pode consultar e que já marcaram o anime como Assistido. A média exibida deve ser maior que 7,0; notas 7,0 e títulos sem avaliação não entram.
-Cada card mostra capa, quem assistiu e média. Quero assistir e Já assisti alteram apenas a sua conta. Os animes que você concluiu ou removeu deixam de ser elegíveis. Se não houver avaliações acima de 7,0 entre suas conexões, a lista fica vazia. Mudanças nos dados pessoais e nas permissões podem alterar os títulos elegíveis antes da próxima janela.
+Exibe automaticamente até 10 animes distintos com média exibida estritamente acima de 7,0. O seletor de quantidade foi retirado. Se houver apenas 5 elegíveis, mostra os 5. A troca permanece a cada 2 horas, com as regras anteriores de privacidade e exclusão de títulos já vistos/removidos pela sua conta.
 
-LINKS COMPARTILHADOS
-Ao salvar/vincular um link com o anime marcado como Assistido na própria conta, ele fica disponível para todas as contas. A @KDAB pode manter os padrões independentemente do status. Quem já escolheu um link próprio mantém a escolha. Apenas os endereços públicos dos sites são compartilhados; notas e progresso permanecem individuais.
-A ativação depende do SQL. Links antigos privados de outras pessoas não são publicados retroativamente: é preciso confirmar Vincular novamente depois de marcar como Assistido. HiAnime e Animes Digital têm vínculos separados. Links ficam em cache por até um minuto; Sincronizar links busca os mais recentes e tenta enviar os que estavam pendentes.
-O HiAnime tenta identificar o lançamento pelo catálogo. No Animes Digital, escolha a temporada e confirme o vínculo. A reserva automática atua em falha de rede/HTTP da página principal, quando existe um vínculo confirmado. Se o vídeo interno travar, troque manualmente. Trocar o site não preserva necessariamente episódio ou minuto.
+PLAYER
+O player com HiAnime e Animes Digital, links compartilhados, último episódio assistido e visual escuro do PC são mantidos. Salvar episódio 8 altera apenas o próprio progresso para Assistindo / episódio 8. O funcionamento dos sites externos pode variar independentemente desta atualização.
 
 VERIFICAÇÃO
-Testes locais da 2.16 cobrem clique durante carregamento, andamento e pausa, contribuição das duas fontes, falhas e continuidade pela fonte disponível, repetição, filtros de formato e classificação, preservação de cadastros e bloqueio de importação em outra conta. Player, links compartilhados, progresso, Configurações e recomendações foram novamente verificados. O layout do player de PC mantém o ajuste de linhas da 2.15.1.
-PC e Android compilados; assinatura do APK conferida e mantida. As consultas públicas foram verificadas sem importar na coleção real. O SQL não foi aplicado ao seu servidor durante esta preparação. Nenhum progresso real, amizade ou importação da coleção foi alterado pelos testes. A importação com sua conta e a aparência no aparelho Android precisam ser confirmadas após instalar.
+Testes locais cobrem pausa e progresso, formatos confirmados sem novas consultas, preservação de capas e dados pessoais, categorias e filtros, Black Lagoon sem misturar temporada 3, sugestões ignoradas, importações sem OVAs/especiais e recomendações fixas de até 10.
+SQL validado em banco de teste: permissões, preservação de dados pessoais, conflitos de identificadores e repetição. Player e progresso individual novamente verificados. PC e Android compilados; APK com a assinatura anterior.
+Nenhum dado da coleção real foi alterado pelos testes. Execute o SQL no seu projeto e confirme o funcionamento no aparelho após instalar. Esta entrega é para PC e Android; não inclui um app webOS para TV LG.

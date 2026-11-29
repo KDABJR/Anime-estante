@@ -148,3 +148,5 @@ dialog .actions { border-top:1px solid var(--line);padding-top:17px;margin-top:4
 #recommendationList .actions button { font-size:.83rem;padding:8px 10px; }
 @media(max-width:950px){.recommendation-list{grid-template-columns:1fr;}}
 @media(max-width:500px){#recommendationList .recommendation-card{grid-template-columns:92px minmax(0,1fr);padding:14px;gap:12px;}}
+
+.job-progress{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}.job-progress progress{width:min(100%,320px);height:16px;accent-color:#bda0ff}.job-progress progress[hidden]{display:none}.job-warnings{max-height:200px;overflow:auto}.category-filter{max-width:380px;margin:12px 0 18px}.category-tags{padding:10px 12px;background:#282137;border-radius:10px;line-height:1.7}
