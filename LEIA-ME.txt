@@ -1,10 +1,18 @@
-ANIME ESTANTE 2.15 — PROGRESSO NO PLAYER, CONFIGURAÇÕES E RECOMENDADOS
+ANIME ESTANTE 2.16 — IMPORTAÇÃO CONJUNTA COM ANDAMENTO VISÍVEL
 
 COMO ATUALIZAR
-1. Execute Atualizar-2.15.sql uma vez no SQL Editor do seu projeto Supabase. Requer as atualizações anteriores até a 2.12. Inclui também os links da 2.13/2.14; pode executar mesmo que já tenha aplicado essas versões. Preserva contas, amizades, coleção, notas e progresso. O arquivo pode ser repetido com segurança.
-2. Android: instale AnimeEstante-Android-2.15.apk por cima do aplicativo principal, sem desinstalar o anterior. Mantém pacote, assinatura e login. Requer Android 9 ou mais recente.
-3. PC: extraia TODO o ZIP AnimeEstante-PC-2.15.zip e abra AnimeEstante.exe. Mantenha as DLLs e avisos de licença na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil da versão 2.13/2.14 é mantido.
-4. A interface nova já está dentro dos dois pacotes; os dados continuam online e o PC pode ficar desligado. Para atualizar também o navegador, envie os arquivos extraídos de AnimeEstante-Online-2.15.zip para a raiz do repositório KDABJR/Anime-estante. A publicação automática pelo conector GitHub não estava disponível.
+1. A correção 2.16 não exige SQL novo. Se você já usa a 2.15, basta atualizar o app. Atualizar-2.15.sql continua incluído para quem ainda não aplicou essa atualização; requer as anteriores até a 2.12 e pode ser repetido com segurança.
+2. Android: instale AnimeEstante-Android-2.16.apk por cima do aplicativo principal, sem desinstalar o anterior. Mantém pacote, assinatura e login. Requer Android 9 ou mais recente.
+3. PC: extraia TODO o ZIP AnimeEstante-PC-2.16.zip e abra AnimeEstante.exe. Mantenha as DLLs e avisos de licença na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil das versões anteriores é mantido.
+4. A interface nova já está dentro dos dois pacotes; os dados continuam online e o PC pode ficar desligado. Para atualizar também o navegador, envie os arquivos extraídos de AnimeEstante-Online-2.16.zip para a raiz do repositório KDABJR/Anime-estante. A publicação automática pelo conector GitHub não estava disponível.
+
+IMPORTAR VÁRIOS ANIMES
+Na conta @KDAB, abra Configurações > Ferramentas da coleção > Importar vários animes. Escolha 50, 100, 250 ou 500 novos títulos. A opção Incluir também títulos encontrados no HiAnime já vem marcada. Existe um único botão: Importar novos animes.
+O catálogo AniList e o HiAnime são consultados no mesmo lote. Os títulos são intercalados para que ambas as fontes possam contribuir. Os encontrados no HiAnime são confirmados no catálogo para obter títulos legíveis, capas, episódios e classificação. Se uma consulta falhar, aparece um aviso e a outra fonte continua quando possível. Sem identificação segura, o título é ignorado e informado nos avisos.
+Cada clique mostra uma resposta imediata. Se a coleção ainda estiver carregando, a importação entra na fila, mostra esse aviso e aguarda. O botão Pausar fica disponível; ele conclui a consulta ou gravação atual e mantém os animes já salvos. A contagem e a etapa atual aparecem abaixo do botão. Lotes grandes podem levar vários minutos, especialmente quando muitos títulos já existem.
+Somente novos cadastros são adicionados, como Pendente e sem nota ou episódios assistidos. Cadastros existentes, removidos e unificados são comparados antes de gravar; suas capas, nomes, datas e dados pessoais são preservados. Possíveis duplicados manuais aparecem como avisos para revisão. OVAs, hentai e conteúdo adulto explícito são excluídos pela classificação do catálogo; ecchi é permitido. Filmes ficam na aba Filmes.
+O HiAnime requer o aplicativo atualizado para PC ou Android. No navegador, a importação continua pelo catálogo e informa essa limitação. Desmarcar Incluir também títulos encontrados no HiAnime usa apenas o catálogo. Links do HiAnime são vinculados aos novos cadastros quando a identificação e o lançamento correspondem com segurança.
+Nenhuma importação é iniciada apenas ao instalar ou entrar no aplicativo. Clique em Importar novos animes para começar.
 
 ÚLTIMO EPISÓDIO ASSISTIDO
 Abra a capa do anime, clique em Assistir e use o campo Último episódio assistido. Informe, por exemplo, 8 e clique em Salvar progresso (PC) ou Salvar (Android). O aplicativo só confirma depois de a nuvem responder: a capa passa a mostrar Assistindo e episódio 8 na sua conta, sem mudar notas, favoritos, anotações nem os dados de outras pessoas.
@@ -29,5 +37,5 @@ A ativação depende do SQL. Links antigos privados de outras pessoas não são 
 O HiAnime tenta identificar o lançamento pelo catálogo. No Animes Digital, escolha a temporada e confirme o vínculo. A reserva automática atua em falha de rede/HTTP da página principal, quando existe um vínculo confirmado. Se o vídeo interno travar, troque manualmente. Trocar o site não preserva necessariamente episódio ou minuto.
 
 VERIFICAÇÃO
-PC e Android compilados; assinatura do APK conferida e mantida. Testes locais cobrem gravação do episódio 8, preservação de dados pessoais, contas e leitura de amigos, falhas e revisões antigas, registros virtuais, comunicação nativa, navegação de Configurações, limites e seleção das recomendações, média maior que 7,0, rotação a cada 2 horas, privacidade e repetição do SQL.
-A aparência final e a comunicação do novo controle no aparelho Android ainda precisam ser confirmadas após instalar. O SQL não foi aplicado ao seu servidor durante esta preparação. Nenhum progresso real, amizade ou importação da coleção foi alterado pelos testes.
+Testes locais da 2.16 cobrem clique durante carregamento, andamento e pausa, contribuição das duas fontes, falhas e continuidade pela fonte disponível, repetição, filtros de formato e classificação, preservação de cadastros e bloqueio de importação em outra conta. Player, links compartilhados, progresso, Configurações e recomendações foram novamente verificados. O layout do player de PC mantém o ajuste de linhas da 2.15.1.
+PC e Android compilados; assinatura do APK conferida e mantida. As consultas públicas foram verificadas sem importar na coleção real. O SQL não foi aplicado ao seu servidor durante esta preparação. Nenhum progresso real, amizade ou importação da coleção foi alterado pelos testes. A importação com sua conta e a aparência no aparelho Android precisam ser confirmadas após instalar.
