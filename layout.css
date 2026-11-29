@@ -135,3 +135,16 @@ dialog .actions { border-top:1px solid var(--line);padding-top:17px;margin-top:4
 .collection-controls>.status-tabs { flex:1 1 680px;min-width:0;margin:0; }
 .collection-controls>#sort { flex:0 0 190px;width:190px;margin-left:auto; }
 @media(max-width:700px) { .collection-controls { gap:12px; }.collection-controls>.status-tabs { flex-basis:100%; }.collection-controls>#sort { flex:1 1 100%;width:100%;margin-left:0; } }
+
+.recommendation-amount { width:180px;max-width:100%;margin:18px 0; }
+.recommendation-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0; }
+#recommendationExtraList { display:contents; }
+#recommendationList .recommendation-card { grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px;margin:0;align-items:start; }
+#recommendationList .recommendation-art { width:100%;align-self:start; }
+#recommendationList .recommendation-body h3 { font-size:1.2rem; }
+#recommendationList .recommendation-body p { margin:10px 0; }
+#recommendationList .recommendation-score { padding:9px;font-size:.92rem; }
+#recommendationList .actions { margin:14px 0 0;gap:8px; }
+#recommendationList .actions button { font-size:.83rem;padding:8px 10px; }
+@media(max-width:950px){.recommendation-list{grid-template-columns:1fr;}}
+@media(max-width:500px){#recommendationList .recommendation-card{grid-template-columns:92px minmax(0,1fr);padding:14px;gap:12px;}}

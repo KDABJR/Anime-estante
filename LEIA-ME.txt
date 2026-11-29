@@ -1,31 +1,33 @@
-ANIME ESTANTE 2.14 — ASSISTIR NO PC E NO ANDROID
+ANIME ESTANTE 2.15 — PROGRESSO NO PLAYER, CONFIGURAÇÕES E RECOMENDADOS
 
-ATUALIZAR
-1. Execute Assistir-Compartilhado-2.14.sql uma única vez no SQL Editor do seu projeto Supabase. Requer as atualizações anteriores já aplicadas. Inclui a configuração dos links da versão 2.13 e ativa os links compartilhados por quem já assistiu. Se a atualização 2.13 já foi aplicada, pode executar esta diretamente. Não altera as contas, animes, notas ou progresso. Pode executar novamente com segurança.
-2. A interface 2.14 já está incluída no APK e no pacote de PC. Os dados continuam na mesma coleção online. Para atualizar também o site do navegador, extraia AnimeEstante-Online-2.14.zip e envie os arquivos extraídos à raiz do repositório KDABJR/Anime-estante, substituindo os anteriores. A conexão GitHub desta sessão recusou a publicação (acesso de escrita indisponível).
-3. Android: instale AnimeEstante-Android-2.14.apk por cima do aplicativo principal. Não desinstale o anterior. O pacote e a assinatura são os mesmos, com versão superior; o diretório de login é preservado. Requer Android 9 ou superior. O aplicativo de teste permanece separado.
-4. PC: extraia TODO o ZIP AnimeEstante-PC-2.14.zip para uma pasta e abra AnimeEstante.exe. Mantenha as DLLs ao lado do EXE. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. Essa versão tem o player nativo; o atalho antigo que abria Edge/Chrome deve apontar para este novo EXE. É necessário entrar na conta na primeira abertura do novo visualizador.
+COMO ATUALIZAR
+1. Execute Atualizar-2.15.sql uma vez no SQL Editor do seu projeto Supabase. Requer as atualizações anteriores até a 2.12. Inclui também os links da 2.13/2.14; pode executar mesmo que já tenha aplicado essas versões. Preserva contas, amizades, coleção, notas e progresso. O arquivo pode ser repetido com segurança.
+2. Android: instale AnimeEstante-Android-2.15.apk por cima do aplicativo principal, sem desinstalar o anterior. Mantém pacote, assinatura e login. Requer Android 9 ou mais recente.
+3. PC: extraia TODO o ZIP AnimeEstante-PC-2.15.zip e abra AnimeEstante.exe. Mantenha as DLLs e avisos de licença na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil da versão 2.13/2.14 é mantido.
+4. A interface nova já está dentro dos dois pacotes; os dados continuam online e o PC pode ficar desligado. Para atualizar também o navegador, envie os arquivos extraídos de AnimeEstante-Online-2.15.zip para a raiz do repositório KDABJR/Anime-estante. A publicação automática pelo conector GitHub não estava disponível.
 
-ASSISTIR A CADA ANIME
-Abra a capa e clique em Assistir dentro do anime. O botão abaixo dos cartões foi retirado. A ordenação fica à direita das abas de status; no celular, abaixo das abas se necessário. O HiAnime tenta localizar o mesmo lançamento pelo identificador do catálogo e nomes. Partes, temporadas e formatos incompatíveis não são escolhidos como se fossem iguais. Se não houver identificação segura, escolha no site e clique em Vincular. No Animes Digital, a primeira escolha é manual.
-O seletor HiAnime / Animes Digital troca de fonte. Se já houver um vínculo, abre a página vinculada daquele anime. Do contrário, abre a busca. Buscar / Link permite digitar um nome ou colar um endereço de um desses sites.
-Cada anime possui um vínculo independente por site. Ao salvar um link com o anime marcado como Assistido na própria conta, esse link passa a servir de padrão para todas as contas. A @KDAB continua podendo manter os padrões independentemente do status. Quem já escolheu um link próprio mantém essa escolha, sincronizada entre seus aparelhos. Apenas o link público é compartilhado; notas, progresso, favoritos e anotações continuam individuais. Isso não altera a escolha ou progresso de outra pessoa. Ao voltar do player Android à estante, os vínculos confirmados são enviados à nuvem.
-Links para assistir > Buscar links da coleção procura vínculos HiAnime para todos os animes cadastrados, sem importar títulos. Sincronizar links consulta os vínculos da nuvem e tenta novamente os que foram guardados localmente durante uma falha de conexão. Cadastros com identificação duvidosa aparecem para revisão.
-Os links são atualizados ao abrir Assistir e podem ficar em cache por até um minuto no aparelho. Uma escolha local pendente de sincronização não é substituída por um vínculo antigo da nuvem. Se a identificação do anime mudar, o vínculo anterior deixa de ser utilizado.
+ÚLTIMO EPISÓDIO ASSISTIDO
+Abra a capa do anime, clique em Assistir e use o campo Último episódio assistido. Informe, por exemplo, 8 e clique em Salvar progresso (PC) ou Salvar (Android). O aplicativo só confirma depois de a nuvem responder: a capa passa a mostrar Assistindo e episódio 8 na sua conta, sem mudar notas, favoritos, anotações nem os dados de outras pessoas.
+O campo é preenchido com o progresso atual. Aceita números inteiros de 0 até o total conhecido; se o total não foi informado, aceita até 100000. Salvar este campo usa Assistindo, inclusive ao informar o último episódio. Para concluir como Assistido, use a edição normal do anime.
+O vídeo continua aberto ao salvar. Em uma coleção de outra pessoa, o progresso fica bloqueado; abra o mesmo anime na sua própria coleção. Em caso de erro de conexão ou edição em outro aparelho, não é exibida uma confirmação falsa. Atualize a coleção e abra novamente o anime antes de tentar outra vez.
 
-PLAYER E RESERVA
-PC e APK abrem uma tela Assistir dentro do aplicativo, com episódios apresentados pelo próprio site, seleção da fonte e tela cheia. Voltar à estante descarrega o vídeo. No Android, ao colocar o aplicativo em segundo plano, o vídeo para e a página recarrega quando retornar.
-A reserva automática atua em falha de rede ou HTTP da página principal quando há uma página de reserva confirmada. Não detecta toda falha dos players internos. Se o vídeo travar, use o seletor. Trocar de site não preserva necessariamente episódio nem minuto; confira a temporada.
-No navegador ou em uma versão antiga do aplicativo, os episódios abrem em outra aba. Para assistir dentro do app, use o novo EXE/APK. Os sites determinam a disponibilidade dos títulos, idiomas e episódios. Não é garantido que todo anime esteja nos dois.
-A reprodução não marca episódios automaticamente. Notas, progresso e favoritos continuam nas funções normais de cada conta.
+CONFIGURAÇÕES
+Links para assistir e Ferramentas da coleção foram movidos da Coleção para a nova aba Configurações. Todas as pessoas podem consultar os vínculos e sincronizar seus links. As ferramentas de adicionar/importar, organizar formatos e duplicados continuam restritas à @KDAB.
+O botão Assistir permanece apenas dentro do anime. A ordenação continua ao lado dos status, com ajuste para telas menores.
 
-IMPORTAR HIANIME
-Ferramentas da coleção > Importar novos animes do HiAnime é exclusivo da @KDAB. Escolha até 100, 250 ou 500 novos títulos. A importação só inicia pelo botão, compara com os já cadastrados e mantém os existentes intactos. Os novos entram como Pendente, com capa e total quando disponíveis. Filmes conservam a classificação, ecchi é permitido, OVAs e hentai/adulto explícito são ignorados. Identificações e capas indisponíveis geram avisos.
-Mantenha o app aberto durante o lote. Pausar conclui o título atual e mantém o que já foi adicionado. Repetir ignora os que já existem. A importação grava na coleção online principal.
+VISUAL DO PC
+A navegação Estante / Assistir usa abas escuras e detalhes roxos, junto com campos e botões do player. A barra de título usa a aparência escura quando compatível com a versão do Windows; mantém minimizar, maximizar, fechar e o redimensionamento normal. Os controles reorganizam as linhas ao reduzir a janela. A tela cheia esconde a navegação e os controles externos.
+
+RECOMENDADOS
+Escolha de 1 a 10 animes pelo seletor Quantidade. O padrão é 10; se houver menos títulos elegíveis, serão exibidos os disponíveis, sem repetições. A escolha fica salva neste aparelho para a conta utilizada.
+A seleção muda em janelas de 2 horas, calculadas no servidor, e mostra a hora da próxima troca. Usa as notas de pessoas que você pode consultar e que já marcaram o anime como Assistido. A média exibida deve ser maior que 7,0; notas 7,0 e títulos sem avaliação não entram.
+Cada card mostra capa, quem assistiu e média. Quero assistir e Já assisti alteram apenas a sua conta. Os animes que você concluiu ou removeu deixam de ser elegíveis. Se não houver avaliações acima de 7,0 entre suas conexões, a lista fica vazia. Mudanças nos dados pessoais e nas permissões podem alterar os títulos elegíveis antes da próxima janela.
+
+LINKS COMPARTILHADOS
+Ao salvar/vincular um link com o anime marcado como Assistido na própria conta, ele fica disponível para todas as contas. A @KDAB pode manter os padrões independentemente do status. Quem já escolheu um link próprio mantém a escolha. Apenas os endereços públicos dos sites são compartilhados; notas e progresso permanecem individuais.
+A ativação depende do SQL. Links antigos privados de outras pessoas não são publicados retroativamente: é preciso confirmar Vincular novamente depois de marcar como Assistido. HiAnime e Animes Digital têm vínculos separados. Links ficam em cache por até um minuto; Sincronizar links busca os mais recentes e tenta enviar os que estavam pendentes.
+O HiAnime tenta identificar o lançamento pelo catálogo. No Animes Digital, escolha a temporada e confirme o vínculo. A reserva automática atua em falha de rede/HTTP da página principal, quando existe um vínculo confirmado. Se o vídeo interno travar, troque manualmente. Trocar o site não preserva necessariamente episódio ou minuto.
 
 VERIFICAÇÃO
-Compilação do PC e Android, assinatura APK, recursos e navegação nativa verificados. Testes automatizados cobrem links por anime/fonte, contas separadas, compartilhamento dos padrões, sincronização e nova tentativa, bloqueio de endereços inválidos e de confirmações antigas, ausência de alterações em notas/progresso, migração repetível, funções administrativas e edição normal de avaliações.
-As reproduções nos dois sites foram confirmadas pelo usuário na versão de teste. Os novos pacotes de produção ainda precisam ser instalados para a confirmação final no aparelho. A atualização SQL não foi executada automaticamente porque não havia sessão conectada ao painel Supabase. Sem ela, os links funcionam localmente e o app informa como ativar a sincronização.
-
-LINKS JÁ SALVOS
-Links antigos privados de outras contas não são publicados retroativamente. Para disponibilizar um deles, mantenha o anime como Assistido na própria conta, abra Assistir e confirme Vincular novamente. Um link público já confirmado é mantido se a pessoa mudar depois sua escolha privada. Em cada fonte, o vínculo coletivo confirmado mais recentemente passa a ser o padrão para quem não possui uma escolha própria.
+PC e Android compilados; assinatura do APK conferida e mantida. Testes locais cobrem gravação do episódio 8, preservação de dados pessoais, contas e leitura de amigos, falhas e revisões antigas, registros virtuais, comunicação nativa, navegação de Configurações, limites e seleção das recomendações, média maior que 7,0, rotação a cada 2 horas, privacidade e repetição do SQL.
+A aparência final e a comunicação do novo controle no aparelho Android ainda precisam ser confirmadas após instalar. O SQL não foi aplicado ao seu servidor durante esta preparação. Nenhum progresso real, amizade ou importação da coleção foi alterado pelos testes.

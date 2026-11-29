@@ -16,15 +16,15 @@ function watchSearchUrl(item,provider){const title=provider==='animesdigital'?(i
 function watchSearchTitle(item){return (item.AlternateTitle||item.Title||'').replace(/\s+1$/,'').trim();}
 function loadWatchUrl(value){
  const url=validWatchUrl(value);if(!url){el('watchInfo').textContent='Use uma página https://hianimes.se/watch/… ou a busca do site.';return false;}
- el('watchLink').value=url;
+ el('watchLink').value=url;const progress=watchProgressState();
  if(!window.chrome?.webview?.postMessage){watchingProvider=watchProvider(url);el('browserWatchProvider').value=watchingProvider;el('browserWatchOpen').href=url;el('watchInfo').textContent='Abra os episódios no site escolhido ou use o app atualizado para assistir aqui dentro.';if(!el('watchDialog').open)el('watchDialog').showModal();return true;}
  watchingProvider=watchProvider(url);
  const sample=watchingItem?.Id==='demo-kuroko-1';
- window.chrome.webview.postMessage({type:'openWatch',url,title:watchingItem?.Title||'Assistir',search:watchingProvider==='animesdigital'?watchingItem?.Title||'':watchSearchTitle(watchingItem||{}),animeId:watchingItem?.Id||'',primaryUrl:sample?SAMPLE_WATCH:watchingItem?watchLinkEntry(watchingItem,'hianime')?.url||'':'',reserveUrl:sample?SAMPLE_RESERVE:watchingItem?watchLinkEntry(watchingItem,'animesdigital')?.url||'':''});
+ window.chrome.webview.postMessage({type:'openWatch',url,title:watchingItem?.Title||'Assistir',search:watchingProvider==='animesdigital'?watchingItem?.Title||'':watchSearchTitle(watchingItem||{}),animeId:watchingItem?.Id||'',primaryUrl:sample?SAMPLE_WATCH:watchingItem?watchLinkEntry(watchingItem,'hianime')?.url||'':'',reserveUrl:sample?SAMPLE_RESERVE:watchingItem?watchLinkEntry(watchingItem,'animesdigital')?.url||'':'',...progress});
  el('watchInfo').textContent='Abrindo no visualizador do aplicativo.';return true;
 }
 async function openWatch(item,sample=false,forceSearch=false,provider='hianime'){
- const version=++watchOpenVersion;watchingItem=item;watchingProvider=provider;await loadWatchCloudLinks([item]);if(version!==watchOpenVersion)return;
+ const version=++watchOpenVersion;watchingItem=item;watchingProvider=provider;watchProgressViewer=session?.user?.id;await loadWatchCloudLinks([item]);if(version!==watchOpenVersion)return;
  if(importing&&!watchLinkEntry(item,provider))forceSearch=true;
  el('watchTitle').textContent=item.Title;el('watchSearch').value=watchSearchTitle(item);
  if(sample||forceSearch||provider==='animesdigital'){if(editor.open)editor.close();loadWatchUrl(sample?(provider==='animesdigital'?SAMPLE_RESERVE:SAMPLE_WATCH):watchLinkEntry(item,provider)?.url||watchSearchUrl(item,provider));return;}

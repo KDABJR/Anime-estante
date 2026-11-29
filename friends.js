@@ -18,6 +18,7 @@ async function loadFriendsState(){
 }
 function selectAppTab(tab){
  friendsTabActive=tab;
+ el('settingsTab').hidden=tab!=='settings';el('settingsTabButton').setAttribute('aria-selected',String(tab==='settings'));
  el('collectionTab').hidden=!['collection','movies'].includes(tab);el('friendsTab').hidden=tab!=='friends';el('recommendedTab').hidden=tab!=='recommended';
  el('collectionTabButton').setAttribute('aria-selected',String(tab==='collection'));
  el('moviesTabButton').setAttribute('aria-selected',String(tab==='movies'));
@@ -92,3 +93,5 @@ for(const id of ['addFriendDialog','removeFriendDialog'])el(id).addEventListener
 function resetFriendsUI(){friendsStateVersion++;friendsData={friends:[],incoming:[],outgoing:[]};if(typeof resetAccountDirectory==='function')resetAccountDirectory();renderFriends();selectAppTab('collection');el('friendUsername').value='';el('friendsInfo').textContent='';el('filter').value='';el('onlyFavorites').checked=false;el('search').value='';page=0;}
 
 el('moviesTabButton').addEventListener('click',()=>selectAppTab('movies'));
+
+el('settingsTabButton').addEventListener('click',()=>selectAppTab('settings'));
