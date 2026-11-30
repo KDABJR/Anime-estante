@@ -140,6 +140,6 @@ for(const id of ['duplicateKeep','duplicateDrop'])el(id).addEventListener('chang
 el('duplicateConfirm').addEventListener('click',mergeSelectedDuplicates);
 el('scanDuplicates').addEventListener('click',scanDuplicates);
 el('ignoredDuplicatePanel').addEventListener('toggle',async()=>{if(!el('ignoredDuplicatePanel').open || !isAppOwner() || importing)return;try{await loadIgnoredDuplicates();renderIgnoredDuplicates();}catch(error){el('duplicateInfo').textContent=error.message;}});
-el('updateEpisodes').addEventListener('click',()=>seasonalJob('episodes'));
+el('updateEpisodes').addEventListener('click',()=>runEpisodeVerification());
 
 function resetDuplicateUI(){duplicatePreviewTicket++;duplicatePreviewUrls.forEach(URL.revokeObjectURL);duplicatePreviewUrls=[];importAliases=[];duplicateScanResults=[];ignoredDuplicatePairs=[];ignoredDuplicateVersion++;duplicateScanReady=false;for(const id of ['duplicateKeep','duplicateDrop'])el(id).replaceChildren(new Option('Selecione um anime',''));el('duplicatePreview').replaceChildren();el('duplicateSuggestions').replaceChildren();el('duplicateInfo').textContent='';el('ownerTools').hidden=true;}

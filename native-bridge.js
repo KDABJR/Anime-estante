@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- if(!/AnimeEstanteAndroid\/2\.19/.test(navigator.userAgent)||window.chrome?.webview)return;
+ if(!/AnimeEstanteAndroid\/2\.20/.test(navigator.userAgent)||window.chrome?.webview)return;
  let port=null;const outbox=[],listeners=[];
  window.chrome=window.chrome||{};
  window.chrome.webview={

@@ -5,7 +5,7 @@ async function runFormatVerification(){return runMaintenance('formats',async job
  await walkCatalogRows(rows,job,async(row,media)=>{if(!MEDIA_FORMATS.includes(media.format))throw Error('Formato não confirmado.');job.check();const result=await shelfRPC('anime_classify_format',{p_anime:row.id,p_revision:row.updated_at,p_format:media.format});job.check();classified++;if(media.format==='MOVIE')movies++;if(result.removed){removed++;row.deleted_at=new Date().toISOString();row.media_format='OVA';}else{Object.assign(row,result.item);if(!media._confirmed)await saveCatalogDetails(row,media);}rememberFormatRow(row);collectionMutationVersion++;});
  return classified+' classificados · '+(all.length-rows.length)+' já confirmados, sem nova consulta · '+removed+' OVA(s) removido(s) · '+movies+' filme(s).';
 });}
-async function runTitleVerification(){return runMaintenance('titles',async job=>{
+async function runTitleVerification(){if(typeof runIncrementalCatalog==='function')return runIncrementalCatalog('titles');return runMaintenance('titles',async job=>{
  const rows=ownCatalogRows().filter(row=>!row.alternate_title?.trim()||!readableTitle(row.title)||!readableTitle(row.alternate_title));let count=0;
  await walkCatalogRows(rows,job,async(row,media)=>{
   const primary=readableTitle(row.title)?row.title:primaryTitle(media);if(!primary)throw Error('Título romanizado não encontrado.');const alternate=secondaryTitle(media,primary),fields={};if(primary!==row.title)fields.title=primary;if(alternate||!readableTitle(row.alternate_title))fields.alternate_title=alternate;
@@ -14,13 +14,13 @@ async function runTitleVerification(){return runMaintenance('titles',async job=>
   job.check();await saveCatalogDetails(row,media);
  },{fresh:true});return count+' nomes corrigidos ou completados.';
 });}
-async function runCoverVerification(){return runMaintenance('covers',async job=>{
+async function runCoverVerification(){if(typeof runIncrementalCatalog==='function')return runIncrementalCatalog('covers');return runMaintenance('covers',async job=>{
  const rows=ownCatalogRows().filter(row=>!row.cover_path);let added=0;
  await walkCatalogRows(rows,job,async(row,media)=>{
   if(row.cover_path)return;job.check();const cover=await catalogCover(row.id,media.coverImage?.large);job.check();if(row.cover_path)return;await patchMetadata(row,{cover_path:cover});added++;collectionMutationVersion++;await saveCatalogDetails(row,media);
  },{fresh:true});return added+' capa(s) adicionada(s) · '+job.warnings.length+' título(s) para revisar ou tentar novamente.';
 });}
-async function runCategoryVerification(){return runMaintenance('categories',async job=>{
+async function runCategoryVerification(){if(typeof runIncrementalCatalog==='function')return runIncrementalCatalog('categories');return runMaintenance('categories',async job=>{
  if(!metadataAvailable)throw Error('Execute Atualizar-2.17.sql no Supabase para ativar as categorias.');
  const all=ownCatalogRows(),rows=all.filter(row=>!detailsForRow(row));let updated=0;await walkCatalogRows(rows,job,async(row,media)=>{job.check();await saveCatalogDetails(row,media);updated++;});return updated+' título(s) com categorias verificadas · '+(all.length-rows.length)+' já preenchidos.';
 });}

@@ -1,5 +1,5 @@
 'use strict';
-const catalogDetailsFields='id idMal startDate{year month} format isAdult genres tags{name isAdult rank} title{romaji english native} synonyms episodes coverImage{large}';
+const catalogDetailsFields='id idMal startDate{year month} status format isAdult genres tags{name isAdult rank} title{romaji english native} synonyms episodes coverImage{large}';
 const importFormats=['TV','TV_SHORT','ONA','MOVIE'];
 function importFormatAllowed(media){return importFormats.includes(String(media.format||'').toUpperCase());}
 const categoryLabels={Action:'Ação',Adventure:'Aventura',Comedy:'Comédia',Drama:'Drama',Ecchi:'Ecchi',Fantasy:'Fantasia',Horror:'Terror',Mahou_Shoujo:'Garotas mágicas','Mahou Shoujo':'Garotas mágicas',Mecha:'Mecha',Music:'Música',Mystery:'Mistério',Psychological:'Psicológico',Romance:'Romance','Sci-Fi':'Ficção científica','Slice of Life':'Cotidiano',Sports:'Esportes',Supernatural:'Sobrenatural',Thriller:'Suspense',Isekai:'Isekai','Martial Arts':'Artes marciais',School:'Escolar',School_Club:'Clube escolar','School Club':'Clube escolar',Shounen:'Shounen',Shoujo:'Shoujo',Seinen:'Seinen',Josei:'Josei',Historical:'Histórico',Military:'Militar',Reincarnation:'Reencarnação','Time Travel':'Viagem no tempo',Vampire:'Vampiros',Zombies:'Zumbis',Demons:'Demônios',Dragons:'Dragões',Magic:'Magia',Super_Power:'Superpoderes','Super Power':'Superpoderes',Superhero:'Super-heróis',Survival:'Sobrevivência',Detective:'Detetive',Space:'Espaço',Harem:'Harém',Cultivation:'Cultivação',Wuxia:'Wuxia'};
@@ -21,7 +21,7 @@ async function saveCatalogDetails(row,media){
  if(!metadataAvailable)throw Error('Execute Atualizar-2.17.sql no Supabase para salvar categorias e identificações.');
  const user=session?.user?.id;if(!isAppOwner()||sharingReadonly||row.user_id!==user||row._virtual)throw Error('Abra o cadastro original na conta @KDAB.');
  if(!Number.isInteger(media.id)||!MEDIA_FORMATS.includes(media.format))throw Error('Identificação não confirmada.');
- const result=await shelfRPC('anime_catalog_metadata_set',{p_anime:row.id,p_title:row.title,p_alternate:row.alternate_title||'',p_origin:row.seasonal_source||'',p_data:{anilist_id:media.id,mal_id:media.idMal||null,format:media.format,names:mediaNames(media).slice(0,60),categories:mediaCategories(media)}});
+ const result=await shelfRPC('anime_catalog_metadata_set',{p_anime:row.id,p_title:row.title,p_alternate:row.alternate_title||'',p_origin:row.seasonal_source||'',p_data:{anilist_id:media.id,mal_id:media.idMal||null,format:media.format,names:mediaNames(media).slice(0,60),categories:mediaCategories(media).length?mediaCategories(media):(detailsForRow(row)?.categories||[])}});
  if(session?.user?.id!==user)throw Error('Conta alterada; operação interrompida.');rememberCatalogDetails(result);return result;
 }
 function releaseInfo(value){

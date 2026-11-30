@@ -16,7 +16,7 @@ async function saveReleaseDate(row,media){
  catch(error){if(/Could not find.*anime_release_date_set|anime_release_date_set.*(does not exist|schema cache)/i.test(error.message)){const unavailable=Error('Execute Atualizar-2.18.sql no Supabase para ativar as datas de lançamento.');unavailable.stopMaintenance=true;throw unavailable;}throw error;}
  if(session?.user?.id!==user)throw Error('Conta alterada; operação interrompida.');rememberCatalogDetails(result);return result;
 }
-async function runReleaseVerification(){return runMaintenance('releases',async job=>{
+async function runReleaseVerification(){if(typeof runIncrementalCatalog==='function')return runIncrementalCatalog('releases');return runMaintenance('releases',async job=>{
  if(!metadataAvailable)throw Error('Execute Atualizar-2.18.sql no Supabase para ativar as datas de lançamento.');
  const rows=ownCatalogRows();let full=0,yearOnly=0,unknown=0,preserved=0;
  await walkCatalogRows(rows,job,async(row,media)=>{

@@ -1,6 +1,6 @@
 'use strict';
 let maintenanceJob=null;
-const maintenanceUI={formats:['organizeFormats','formatInfo','formatWarnings'],duplicates:['scanDuplicates','duplicateScanInfo','duplicateWarnings'],titles:['completeTitles','seasonInfo','seasonErrors'],covers:['findMissingCovers','coversInfo','coversWarnings'],categories:['fillCategories','categoriesInfo','categoriesWarnings'],releases:['updateReleaseDates','releasesInfo','releasesWarnings']};
+const maintenanceUI={episodes:['updateEpisodes','seasonInfo','seasonErrors'],formats:['organizeFormats','formatInfo','formatWarnings'],duplicates:['scanDuplicates','duplicateScanInfo','duplicateWarnings'],titles:['completeTitles','seasonInfo','seasonErrors'],covers:['findMissingCovers','coversInfo','coversWarnings'],categories:['fillCategories','categoriesInfo','categoriesWarnings'],releases:['updateReleaseDates','releasesInfo','releasesWarnings']};
 async function runMaintenance(kind,worker){
  const [button,info,warnings]=maintenanceUI[kind],say=text=>el(info).textContent=text;
  if(!isAppOwner()||sharingReadonly){say('Abra a sua coleção na conta @KDAB.');return;}
@@ -9,7 +9,7 @@ async function runMaintenance(kind,worker){
  maintenanceJob=job;importing=true;el(warnings).replaceChildren();el(kind+'Progress').hidden=false;el(kind+'Progress').removeAttribute('value');el(kind+'ProgressText').textContent='Preparando…';el(kind+'Pause').hidden=false;el(kind+'Pause').disabled=false;
  const controls=['organizeFormats','scanDuplicates','completeTitles','findMissingCovers','fillCategories','updateReleaseDates','bulkImport','seasonImport','updateEpisodes','seasonAuto','add'];controls.forEach(id=>el(id).disabled=true);say(loading?'Aguardando a coleção terminar de carregar…':'Atualizando a coleção…');
  try{
-  while(loading&&!job.stop){job.check();await pause(120);}job.check();if(!job.stop){await cloudCollection();job.check();await loadCatalogMetadata();job.check();}
+  while(loading&&!job.stop){job.check();await pause(120);}job.check();if(!job.stop){await cloudCollection();job.check();await loadCatalogMetadata();job.check();if(typeof loadCatalogChecks==='function')await loadCatalogChecks(true);job.check();}
   if(!job.stop){const result=await worker(job);job.check();say(result+(job.stop?' Pausado; o que já foi concluído foi preservado.':''));}else say('Pausado antes de iniciar a verificação.');
  }catch(error){say(error.message+' Os resultados já salvos foram preservados.');}
  finally{
