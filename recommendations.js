@@ -1,14 +1,17 @@
 'use strict';
 let recommendationExtraUrls=[],recommendationExtraButtons=[],recommendationLimitUser=null;
+let recommendationReadAt=0,recommendationReadUser=null;
 let recommendationData=null,recommendationBusy=false,recommendationLast='',recommendationCover=null,recommendationTicket=0;
 function resetRecommendations(){clearExtraRecommendations();recommendationLimitUser=null;recommendationTicket++;recommendationData=null;recommendationLast='';recommendationBusy=false;if(recommendationCover)URL.revokeObjectURL(recommendationCover);recommendationCover=null;el('recommendationCard').hidden=true;el('recommendationEmpty').hidden=true;el('recommendationInfo').textContent='';el('recommendationRefresh').textContent='';for(const id of ['recommendationTitle','recommendationAlternate','recommendationPeople','recommendationScore','recommendationEpisodes'])el(id).textContent='';el('recommendationArt').replaceChildren();}
 function watcherNames(watchers){const names=watchers.map(person=>accountName(person.username,person.label));return names.length<2?(names[0]||'Uma pessoa'):names.slice(0,-1).join(', ')+' e '+names.at(-1);}
 async function refreshRecommendations(force=false){
  if(!session || document.hidden || friendsTabActive!=='recommended' || pending || importing || loading || recommendationBusy)return;
+ if(!force&&recommendationReadUser===session.user?.id&&Date.now()-recommendationReadAt<120000)return;
  recommendationBusy=true;const ticket=++recommendationTicket,viewer=session.user?.id;
  try{
   const requested=recommendationAmount();const data=await shelfRPC('anime_recommendations',{p_limit:requested});data.recommendations=(data.recommendations||[]).filter(item=>Number(item.average)>7).slice(0,requested);data.recommendation=data.recommendations[0]||null;
   if(ticket!==recommendationTicket || session?.user?.id!==viewer)return;
+  recommendationReadAt=Date.now();recommendationReadUser=viewer;
   const signature=JSON.stringify(data);if(!force && signature===recommendationLast)return;
   recommendationData=data;recommendationLast=signature;
   clearExtraRecommendations();renderExtraRecommendations(data.recommendations.slice(1),ticket,viewer);el('recommendationInfo').textContent=data.recommendations.length+' de '+data.eligible_count+' recomendação(ões) elegíveis · média acima de 7,0';el('recommendationEmpty').hidden=!!data.recommendation;el('recommendationCard').hidden=!data.recommendation;

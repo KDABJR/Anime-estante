@@ -8,7 +8,7 @@
   const user=session?.user?.id,playback=typeof watchingItem!=='undefined'&&!!watchingItem;if(!user||(document.hidden&&!playback))return;
   if(lastUser===user&&Date.now()-lastSent<60000)return;
   if(Date.now()-lastInput>90000&&!playback&&!importing&&!pending)return;
-  lastUser=user;lastSent=Date.now();try{await shelfRPC('catalog_activity_touch',{p_device:device,p_active:true,p_version:'2.20'});}catch{}
+  lastUser=user;lastSent=Date.now();try{await shelfRPC('catalog_activity_touch',{p_device:device,p_active:true,p_version:'2.21'});}catch{}
  }
  async function status(save=false){
   if(!session||!isAppOwner()||busy)return;busy=true;
