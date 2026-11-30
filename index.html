@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#151523">
-<title>Anime Estante · 2.18</title>
+<title>Anime Estante · 2.19</title>
 <style>
 :root { color-scheme: dark; --base:#151523; --panel:#232337; --line:#454361; --text:#f8f5ff; --muted:#c0bcd4; --accent:#c6adff; }
 * { box-sizing:border-box }
@@ -58,8 +58,8 @@ textarea { min-height:85px }
 #friendsInfo,#addFriendError,#removeFriendError { color:var(--muted);overflow-wrap:anywhere; }
 #receivedFriends li,#sentFriends li { margin:10px 0; }#receivedFriends button,#sentFriends button { margin:4px; }
 </style>
-<link rel="stylesheet" href="layout.css?v=22">
-<link rel="stylesheet" href="watch.css?v=22"><main>
+<link rel="stylesheet" href="layout.css?v=23">
+<link rel="stylesheet" href="watch.css?v=23"><main>
 <section id="loginPanel" aria-label="Entrar na estante">
 <h1>Anime Estante</h1><p>Acesse sua coleção no PC e no celular.</p>
 <form id="loginForm">
@@ -70,7 +70,7 @@ textarea { min-height:85px }
 <p id="loginInfo" role="status"></p>
 </form></section>
 <div id="library" hidden>
-<header><div><div class="kicker">MINHA COLEÇÃO ONLINE · 2.18</div><h1>Anime Estante</h1></div><div class="actions"><span id="accountHandle" class="account-handle">Minha conta</span><button id="logout" class="quiet">Sair</button><button id="add" class="primary" disabled>+ Adicionar</button></div></header>
+<header><div><div class="kicker">MINHA COLEÇÃO ONLINE · 2.19</div><h1>Anime Estante</h1></div><div class="actions"><span id="accountHandle" class="account-handle">Minha conta</span><button id="logout" class="quiet">Sair</button><button id="add" class="primary" disabled>+ Adicionar</button></div></header>
 <div class="app-tabs" role="tablist" aria-label="Navegação principal"><button id="collectionTabButton" role="tab" aria-controls="collectionTab" aria-selected="true">Coleção</button><button id="moviesTabButton" role="tab" aria-controls="collectionTab" aria-selected="false">Filmes</button><button id="recommendedTabButton" role="tab" aria-controls="recommendedTab" aria-selected="false">Recomendados</button><button id="friendsTabButton" role="tab" aria-controls="friendsTab" aria-selected="false">Amigos<span id="friendTabBadge"></span></button><button id="settingsTabButton" role="tab" aria-controls="settingsTab" aria-selected="false">Configurações</button></div>
 <section id="collectionTab" role="tabpanel" aria-labelledby="collectionTabButton">
 <div class="collection-intro"><div><p class="eyebrow">SUA ESTANTE</p><h2 id="collectionHeading">Minha coleção</h2></div></div>
@@ -90,7 +90,8 @@ textarea { min-height:85px }
 
 <label class="category-filter">Categoria<select id="categoryFilter"><option value="">Todas as categorias</option></select></label><div class="collection-controls"><div id="statusTabs" class="status-tabs" aria-label="Status da coleção exibida"></div><select id="sort" aria-label="Ordenar">
 <option value="title">Título A–Z</option><option value="rating">Maiores notas</option>
-<option value="recent">Mais recentes</option><option value="old">Mais antigos</option>
+<option value="releaseRecent">Lançamento: mais novos</option><option value="releaseOld">Lançamento: mais antigos</option>
+<option value="recent">Cadastro: mais recentes</option><option value="old">Cadastro: mais antigos</option>
 </select></div>
 <section id="grid" aria-label="Cartões da estante"></section>
 <nav id="pages" aria-label="Paginação" hidden>
@@ -158,7 +159,7 @@ textarea { min-height:85px }
   <section id="animeWatchLinks" aria-label="Link para assistir"><h3>Link para assistir</h3><label>Fonte<select id="animeWatchProvider"><option value="hianime">HiAnime (principal)</option><option value="animesdigital">Animes Digital (reserva)</option></select></label><input id="animeWatchUrl" readonly aria-label="Link deste anime" placeholder="Ainda não vinculado"><p id="animeWatchLinkInfo" class="small" role="status"></p><div class="actions"><button type="button" id="findAnimeWatchUrl">Encontrar link</button><button type="button" id="chooseAnimeWatchUrl">Escolher no site</button><button type="button" id="copyAnimeWatchUrl">Copiar link</button></div></section><div class="actions"><button id="cancel" type="button">Cancelar</button><button type="button" class="primary" id="watchAnime" hidden>▶ Assistir</button><button class="primary" id="save">Salvar na nuvem</button></div>
 </form>
 </dialog>
-<script src="native-bridge.js?v=22"></script><script src="cloud.js?v=22"></script>
+<script src="native-bridge.js?v=23"></script><script src="cloud.js?v=23"></script>
 <script>
 const el = id => document.getElementById(id);
 const editor = el('editor'), form = el('editForm');
@@ -231,14 +232,8 @@ function render() {
     (!el('onlyFavorites').checked || item.Favorite) &&
     (!el('categoryFilter').value || (typeof categoriesForItem==='function' && categoriesForItem(item).includes(el('categoryFilter').value))) &&
     (normalized(item.Title).includes(term) || normalized(item.AlternateTitle).includes(term)));
-  matches.sort((a,b) => {
-    const mode = el('sort').value;
-    const score = mode === 'rating' ? (b.Rating ?? -1)-(a.Rating ?? -1) :
-      mode === 'recent' || mode === 'old' ?
-        (a.AddedAt && b.AddedAt ? (Date.parse(a.AddedAt)-Date.parse(b.AddedAt))*(mode==='recent'?-1:1) :
-          a.AddedAt?-1:b.AddedAt?1:0) : 0;
-    return score || a.Title.localeCompare(b.Title,'pt-BR');
-  });
+  const sortMode = el('sort').value;
+  matches.sort((a,b) => compareCollectionItems(a,b,sortMode));
   const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
   page = Math.max(0, Math.min(page, totalPages - 1));
   const grid = el('grid');
@@ -352,7 +347,7 @@ el('next').addEventListener('click', () => goToPage(page + 2));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(() => { if (!document.hidden) load(); }, 8000);
 </script>
-<script src="pagination.js?v=22"></script><script src="sharing.js?v=22"></script><script src="accounts.js?v=22"></script><script src="friends.js?v=22"></script><script src="directory.js?v=22"></script><script src="recommendations.js?v=22"></script><script src="season.js?v=22"></script><script src="formats.js?v=22"></script><script src="bulk.js?v=22"></script><script src="duplicates.js?v=22"></script><script src="watch-links.js?v=22"></script><script src="player.js?v=22"></script><script src="watch-progress.js?v=22"></script><script src="watch-cloud.js?v=22"></script><script src="hianime-import.js?v=22"></script><script src="catalog-metadata.js?v=22"></script><script src="maintenance.js?v=22"></script><script src="maintenance-jobs.js?v=22"></script><script src="release-dates.js?v=22"></script><script src="cloud-ui.js?v=22"></script><script>
+<script src="pagination.js?v=23"></script><script src="sharing.js?v=23"></script><script src="accounts.js?v=23"></script><script src="friends.js?v=23"></script><script src="directory.js?v=23"></script><script src="recommendations.js?v=23"></script><script src="season.js?v=23"></script><script src="formats.js?v=23"></script><script src="bulk.js?v=23"></script><script src="duplicates.js?v=23"></script><script src="watch-links.js?v=23"></script><script src="player.js?v=23"></script><script src="watch-progress.js?v=23"></script><script src="watch-cloud.js?v=23"></script><script src="hianime-import.js?v=23"></script><script src="catalog-metadata.js?v=23"></script><script src="maintenance.js?v=23"></script><script src="maintenance-jobs.js?v=23"></script><script src="collection-sort.js?v=23"></script><script src="release-dates.js?v=23"></script><script src="cloud-ui.js?v=23"></script><script>
 function syncCompletedEpisodes(){if(el('status').value==='Assistido' && Number(el('total').value)>0) el('episode').value=el('total').value;}
 el('status').addEventListener('change',syncCompletedEpisodes);
 el('total').addEventListener('input',syncCompletedEpisodes);
