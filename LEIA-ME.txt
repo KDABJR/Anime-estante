@@ -1,10 +1,16 @@
-ANIME ESTANTE 2.17 — CATEGORIAS E VERIFICAÇÕES COM PROGRESSO
+ANIME ESTANTE 2.18 — LANÇAMENTO POR MÊS E ANO
 
 ATUALIZAÇÃO
-1. No SQL Editor do seu projeto Supabase, execute Atualizar-2.17.sql uma vez, selecionando todo o conteúdo. Requer as atualizações anteriores até a 2.12; inclui 2.13/2.14/2.15 e pode ser repetido. Preserva contas, amizades, coleção, notas, capas e progresso. Cria o armazenamento das categorias e identificações; não inicia varreduras nem remove títulos ao ser executado.
-2. Android: instale AnimeEstante-Android-2.17.apk por cima do app principal, sem desinstalar. Mantém pacote, assinatura e login. Requer Android 9 ou posterior.
-3. PC: extraia TODO o ZIP AnimeEstante-PC-2.17.zip em uma pasta e abra AnimeEstante.exe. Mantenha as DLLs e licenças na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil das versões anteriores é mantido.
-4. Os aplicativos contêm a interface nova. Para atualizar também o navegador, extraia AnimeEstante-Online-2.17.zip e publique seus arquivos na raiz do repositório KDABJR/Anime-estante. O SQL e a publicação no GitHub não foram feitos automaticamente nesta entrega.
+1. No SQL Editor do seu projeto Supabase, execute Atualizar-2.18.sql uma vez, depois da atualização 2.17. Como você já aplicou a 2.17, não precisa repeti-la. Este arquivo acrescenta somente o armazenamento e consulta do mês/ano de lançamento e pode ser repetido. Não inicia uma varredura nem altera episódios, notas ou capas.
+2. Android: instale AnimeEstante-Android-2.18.apk por cima do app principal, sem desinstalar. Mantém pacote, assinatura e login. Requer Android 9 ou posterior.
+3. PC: extraia TODO o ZIP AnimeEstante-PC-2.18.zip em uma pasta e abra AnimeEstante.exe. Mantenha as DLLs e licenças na pasta. Requer Windows 64 bits e Microsoft Edge WebView2 Runtime. O perfil das versões anteriores é mantido.
+4. Os aplicativos contêm a interface nova. Para atualizar também o navegador, extraia AnimeEstante-Online-2.18.zip e publique seus arquivos na raiz do repositório KDABJR/Anime-estante. O SQL e a publicação no GitHub não foram feitos automaticamente nesta entrega.
+
+DATAS DE LANÇAMENTO
+Na conta @KDAB, abra Configurações > Ferramentas da coleção > Datas de lançamento > Atualizar datas de lançamento. O botão consulta os títulos já cadastrados, conferindo a temporada/parte e o identificador do catálogo. Inclui filmes e os formatos já existentes, sem adicionar novos títulos. Possui Pausar, barra de 0% a 100%, quantidade verificada e avisos.
+Abra a capa de um anime para ver Lançamento no formato 11/2026. O dia não é consultado nem exibido. Se só houver ano, aparece 2026 (mês não informado). Se a data ainda não estiver disponível, o app informa isso. Trata-se da estreia do lançamento no catálogo, não da data em que foi adicionado à estante nem da estreia em um serviço brasileiro. Datas futuras podem mudar.
+As datas ficam na coleção online e são consultáveis pelas outras contas. Somente @KDAB pode atualizar os metadados compartilhados. O botão pode ser usado novamente para atualizar previsões. Pausar ou fechar mantém o que já foi salvo; uma nova execução consulta os títulos novamente. Não há busca automática ao abrir o app.
+Uma resposta sem data ou com menos precisão mantém a informação mais completa já conhecida do mesmo lançamento. Se o ano mudar, o mês antigo não é reaproveitado. Títulos ambíguos e consultas com falha aparecem nos avisos e podem ser tentados novamente. Notas, episódios, nomes, categorias existentes e capas são preservados. A identificação e as categorias de títulos ainda não identificados podem ser complementadas para permitir a consulta segura.
 
 CATEGORIAS
 O filtro Categoria mostra Todas as categorias e as categorias já preenchidas, como Aventura, Ação, Romance, Fantasia e Isekai. Combina com busca, status, favoritos, ordenação e páginas. Um anime pode pertencer a várias categorias, que também aparecem nos detalhes.
@@ -36,6 +42,6 @@ PLAYER
 O player com HiAnime e Animes Digital, links compartilhados, último episódio assistido e visual escuro do PC são mantidos. Salvar episódio 8 altera apenas o próprio progresso para Assistindo / episódio 8. O funcionamento dos sites externos pode variar independentemente desta atualização.
 
 VERIFICAÇÃO
-Testes locais cobrem pausa e progresso, formatos confirmados sem novas consultas, preservação de capas e dados pessoais, categorias e filtros, Black Lagoon sem misturar temporada 3, sugestões ignoradas, importações sem OVAs/especiais e recomendações fixas de até 10.
+Testes locais da 2.18 cobrem mês/ano, ano incompleto, data desconhecida, preservação de datas conhecidas em respostas menos completas, mudança de ano, permissão de atualização, gravação compartilhada, pausa e progresso, formatos confirmados sem novas consultas, preservação de capas e dados pessoais, categorias e filtros, Black Lagoon sem misturar temporada 3, sugestões ignoradas, importações sem OVAs/especiais e recomendações fixas de até 10.
 SQL validado em banco de teste: permissões, preservação de dados pessoais, conflitos de identificadores e repetição. Player e progresso individual novamente verificados. PC e Android compilados; APK com a assinatura anterior.
 Nenhum dado da coleção real foi alterado pelos testes. Execute o SQL no seu projeto e confirme o funcionamento no aparelho após instalar. Esta entrega é para PC e Android; não inclui um app webOS para TV LG.
